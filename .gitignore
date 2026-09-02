@@ -17,3 +17,8 @@ build/
 
 # superpowers docs
 docs/
+
+# Secrets
+*.pem
+*.key
+credentials.json
