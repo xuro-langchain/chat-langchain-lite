@@ -75,7 +75,7 @@ def delete_ci_experiments() -> None:
 
     CI/CD generates fresh before/after experiments on every PR, so those are
     not worth keeping between demos. The `baseline-*` experiments seeded by
-    setup.py ARE preserved: they're the demo's Haiku-vs-Sonnet "before"
+    setup.py ARE preserved: they're the demo's 4o-mini-vs-4o "before"
     reference and would otherwise have to be reseeded after every cleanup.
     """
     from langsmith import Client
@@ -90,7 +90,7 @@ def delete_ci_experiments() -> None:
             continue
         experiments = list(ls_client.list_projects(reference_dataset_id=datasets[0].id))
         for exp in experiments:
-            # Preserve the baseline-* seeds setup.py creates (the Haiku/Sonnet
+            # Preserve the baseline-* seeds setup.py creates (the 4o-mini/4o
             # "before" reference); only sweep CI/Engine experiments.
             if exp.name.startswith("baseline-"):
                 total_kept += 1

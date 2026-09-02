@@ -4,8 +4,8 @@ Run this once after cloning and configuring .env. It:
   1. Creates (or updates) the LangSmith evaluation dataset
   2. Creates 5 online evaluators in the LangSmith Evaluators UI at 100%
      sampling rate so every future trace is automatically scored
-  3. Seeds the dataset with one baseline experiment per model (Haiku +
-     Sonnet) so the demo's experiment list has pre-populated 'before' data
+  3. Seeds the dataset with one baseline experiment per model (gpt-4o-mini +
+     gpt-4o) so the demo's experiment list has pre-populated 'before' data
      to compare while CI is running the new before/after experiments.
      Both score ~100% on the permissive seed assertions; the demo beat is
      the cost/latency comparison between the two models.
@@ -34,6 +34,7 @@ load_dotenv(override=True)
 
 from evals.dataset import DATASET_NAME, DEMO_PRESENTER
 PROJECT_NAME = os.getenv("LANGSMITH_PROJECT", "chat-lc-lite")
+
 WORKSPACE_ID = os.getenv("LANGSMITH_WORKSPACE_ID", "").strip()
 
 
@@ -285,13 +286,24 @@ def create_online_evaluator(api_key: str, ev: dict, project_id: str, model_json:
 
 def setup_online_evaluators(api_key: str) -> list:
     from langsmith import Client
-    from langchain_anthropic import ChatAnthropic
+    from langchain_openai import ChatOpenAI
+
+    from utils.models import MODEL_CONFIG
 
     print(f"\n[3/4] Setting up online evaluators on project '{PROJECT_NAME}'...")
 
     ls_client = Client()
     project_id = get_project_id(ls_client, PROJECT_NAME)
-    model_json = ChatAnthropic(model="claude-haiku-4-5-20251001").to_json()
+    # Route the online judge through the LangSmith Gateway. to_json() emits the
+    # api_key as a secret *reference* (id OPENAI_API_KEY), never a literal, so the
+    # workspace secret of that name supplies the credential at evaluation time.
+    # That secret holds a gateway LangSmith key, so evaluator spend runs under the
+    # gateway's policies instead of needing a raw OpenAI key in the workspace.
+    model_json = ChatOpenAI(
+        model=MODEL_CONFIG["model"],
+        base_url=MODEL_CONFIG["base_url"],
+        api_key=os.environ["LANGSMITH_API_KEY_GATEWAY"],
+    ).to_json()
 
     delete_existing_evaluators(api_key)
 
@@ -315,11 +327,11 @@ def setup_online_evaluators(api_key: str) -> list:
 
 # One baseline experiment per model. Both score ~100% on the permissive
 # seed dataset; the demo beat is the cost/latency comparison between
-# Haiku (cheap, fast) and Sonnet (more expensive, slower) in the
+# gpt-4o-mini (cheap, fast) and gpt-4o (more expensive, slower) in the
 # Experiments view while the PR's CI is running.
 _BASELINE_MODELS = [
-    ("claude-haiku-4-5-20251001", "haiku"),
-    ("claude-sonnet-4-6",         "sonnet"),
+    ("gpt-4o-mini", "4o-mini"),
+    ("gpt-4o",      "4o"),
 ]
 
 

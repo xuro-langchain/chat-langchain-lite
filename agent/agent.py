@@ -1,7 +1,6 @@
 import os
 
 from langchain.agents import create_agent
-from langchain_anthropic import ChatAnthropic
 from langchain_core.messages import AIMessageChunk, ToolMessage
 from langchain_core.runnables import RunnableConfig
 
@@ -11,7 +10,7 @@ from deepagents.backends.context_hub import ContextHubBackend
 from agent.tools import TOOLS
 from context import CONTEXT_HUB_REPO, get_prompt
 from utils.streaming import iter_text
-from utils.models import model
+from utils.models import MODEL_CONFIG, get_model
 
 # AGENTS.md is the agent's system prompt — pulled fresh from LangSmith
 # Context Hub at module import.
@@ -21,13 +20,11 @@ from utils.models import model
 SYSTEM_PROMPT = get_prompt()
 
 # Override with CHAT_LANGCHAIN_LITE_MODEL env var — used by setup.py to seed
-# baseline experiments against a more expensive model (Sonnet) for the
-# demo's cost/latency comparison.
-_DEFAULT_MODEL = "claude-haiku-4-5-20251001"
-
-
+# baseline experiments against a more expensive model (gpt-4o) for the
+# demo's cost/latency comparison. get_model() reads the same variable, so the
+# label recorded here and the model actually invoked stay in sync.
 def _model_id() -> str:
-    return os.getenv("CHAT_LANGCHAIN_LITE_MODEL") or _DEFAULT_MODEL
+    return os.getenv("CHAT_LANGCHAIN_LITE_MODEL") or MODEL_CONFIG["model"]
 
 
 # The Context Hub-backed filesystem holds the agent's OWN context (AGENTS.md,
@@ -46,7 +43,7 @@ def build_agent():
         # temperature=0 for deterministic, reproducible demo behavior — the
         # intentional bugs (tone, scope, truncation) come from the prompt and
         # max_tokens, not sampling, so pinning temperature keeps traces consistent.
-        model=model,
+        model=get_model(),
         tools=TOOLS,
         system_prompt=SYSTEM_PROMPT,
         middleware=[_readonly_context_hub_fs()],

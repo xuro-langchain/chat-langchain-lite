@@ -6,16 +6,29 @@ the format Engine emits when proposing generated examples to a dataset,
 so anything Engine adds is scored the same way.
 """
 
-from anthropic import Anthropic
+import os
 
-_anthropic_client = None
+from langchain_openai import ChatOpenAI
+
+_judge_client = None
 
 
-def _get_anthropic_client() -> Anthropic:
-    global _anthropic_client
-    if _anthropic_client is None:
-        _anthropic_client = Anthropic()
-    return _anthropic_client
+def _get_judge_client() -> ChatOpenAI:
+    """Judge model, routed through the LangSmith LLM Gateway.
+
+    Uses LANGSMITH_API_KEY_GATEWAY so the provider secret resolves from the
+    gateway workspace, which may differ from the traced workspace.
+    """
+    global _judge_client
+    if _judge_client is None:
+        _judge_client = ChatOpenAI(
+            model="gpt-4o-mini",
+            max_tokens=16,
+            temperature=0,
+            base_url="https://gateway.smith.langchain.com/openai/v1",
+            api_key=os.environ["LANGSMITH_API_KEY_GATEWAY"],
+        )
+    return _judge_client
 
 
 def _judge_assertion(criterion: str, output: str, tools_called: list[str]) -> float:
@@ -23,7 +36,7 @@ def _judge_assertion(criterion: str, output: str, tools_called: list[str]) -> fl
 
     Returns 1.0 if 'yes', 0.0 otherwise.
     """
-    client = _get_anthropic_client()
+    client = _get_judge_client()
     system_prompt = (
         "You are evaluating whether an AI agent's response satisfies a single, "
         "specific assertion (success criterion).\n\n"
@@ -51,13 +64,13 @@ def _judge_assertion(criterion: str, output: str, tools_called: list[str]) -> fl
         f"Agent response:\n{output}\n\n"
         "Does the response satisfy the assertion? Answer ONLY 'yes' or 'no'."
     )
-    response = client.messages.create(
-        model="claude-haiku-4-5-20251001",
-        max_tokens=16,
-        system=system_prompt,
-        messages=[{"role": "user", "content": user_msg}],
+    response = client.invoke(
+        [
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": user_msg},
+        ]
     )
-    answer = response.content[0].text.strip().lower()
+    answer = (response.content or "").strip().lower()
     return 1.0 if answer.startswith("yes") else 0.0
 
 

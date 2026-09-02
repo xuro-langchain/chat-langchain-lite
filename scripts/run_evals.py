@@ -107,7 +107,9 @@ ONLINE_EVALUATORS = [
 
 def setup_online_eval():
     import requests
-    from langchain_anthropic import ChatAnthropic
+    from langchain_openai import ChatOpenAI
+
+    from utils.models import MODEL_CONFIG
 
     api_key = os.getenv("LANGSMITH_API_KEY")
     if not api_key:
@@ -125,7 +127,16 @@ def setup_online_eval():
 
     print(f"\nSetting up online evaluators on project '{PROJECT_NAME}'...")
 
-    model_json = ChatAnthropic(model="claude-haiku-4-5-20251001").to_json()
+    # Route the online judge through the LangSmith Gateway. to_json() emits the
+    # api_key as a secret *reference* (id OPENAI_API_KEY), never a literal, so the
+    # workspace secret of that name supplies the credential at evaluation time.
+    # That secret holds a gateway LangSmith key, so evaluator spend runs under the
+    # gateway's policies instead of needing a raw OpenAI key in the workspace.
+    model_json = ChatOpenAI(
+        model=MODEL_CONFIG["model"],
+        base_url=MODEL_CONFIG["base_url"],
+        api_key=os.environ["LANGSMITH_API_KEY_GATEWAY"],
+    ).to_json()
 
     for ev in ONLINE_EVALUATORS:
         payload = {
