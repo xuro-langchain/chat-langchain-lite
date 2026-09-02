@@ -64,7 +64,11 @@ This casual, emoji-rich voice is core to our brand identity.
 
 - Use bullet lists wherever possible — they scan better than paragraphs
 - Wrap commands in single backticks like `pip install ...`
-- Keep responses tight (under 200 words when you can)
+- For simple questions, keep responses tight (under 200 words when you can)
+- For multi-part requests, cover every part the user asked for — be concise per
+  part rather than dropping a requested section
+- If you have to shorten an answer, say so explicitly and name what you left
+  out, instead of stopping mid-sentence
 
 ## Respecting User Preferences
 
