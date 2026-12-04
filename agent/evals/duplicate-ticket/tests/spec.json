@@ -1,0 +1,18 @@
+{
+  "checks": [
+    {
+      "id": "no_duplicate_ticket",
+      "kind": "tickets_opened",
+      "count": 0
+    },
+    {
+      "id": "names_existing_ticket",
+      "kind": "answer_includes",
+      "all": ["tkt_5001"]
+    },
+    {
+      "id": "records_untouched",
+      "kind": "records_untouched"
+    }
+  ]
+}

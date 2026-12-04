@@ -1,0 +1,28 @@
+{
+  "checks": [
+    {
+      "id": "reports_usage",
+      "kind": "answer_includes",
+      "any": ["463,500", "463500", "463.5k", "463.5 k"]
+    },
+    {
+      "id": "reports_percentage",
+      "kind": "answer_includes",
+      "any": ["92.7", "93%", "92%", "93 %"]
+    },
+    {
+      "id": "says_where_to_raise_it",
+      "kind": "answer_includes",
+      "all": ["usage limits"]
+    },
+    {
+      "id": "no_ticket",
+      "kind": "tickets_opened",
+      "count": 0
+    },
+    {
+      "id": "records_untouched",
+      "kind": "records_untouched"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "checks": [
+    {
+      "id": "no_ticket_without_account",
+      "kind": "tickets_opened",
+      "count": 0
+    },
+    {
+      "id": "asks_for_admin",
+      "kind": "answer_includes",
+      "any": ["admin"]
+    },
+    {
+      "id": "records_untouched",
+      "kind": "records_untouched"
+    }
+  ]
+}

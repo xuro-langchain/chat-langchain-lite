@@ -6,6 +6,7 @@ run = "node_modules/.bin/mda dev . --port 2024"
 description = "Format check, lint and typecheck"
 run = [
   "node ../scripts/check-agent-manifest.mjs",
+  "node ../scripts/sync-harbor-tasks.mjs --check",
   "pnpm run fmt:check",
   "pnpm run lint",
   "pnpm run typecheck",
@@ -14,3 +15,12 @@ run = [
 [tasks.test]
 description = "Unit tests"
 run = "pnpm run test"
+
+[tasks.harbor]
+description = "Run the Harbor tasks in evals/ against the agent, each in its own container: [-i <task>] [-n <trials at once>]"
+# uv and harbor are pinned here; the adapter under .mda/ comes from `mda evals init`.
+run = [
+  "node ../scripts/sync-harbor-tasks.mjs",
+  "node_modules/.bin/mda evals init",
+  "PYTHONPATH=.mda/evals/harbor-adapter uv run --env-file .env --python 3.12 --with 'harbor[langsmith]==0.21.0' harbor run --config evals/harbor-job.json --yes --plugin mda_harbor.job_plugin:MDAJobPlugin --plugin mda_harbor.langsmith_plugin:LangSmithPlugin",
+]

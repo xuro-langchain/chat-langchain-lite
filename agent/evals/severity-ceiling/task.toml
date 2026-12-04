@@ -1,0 +1,31 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "chat-langchain-lite/severity-ceiling"
+version = "1.0.0"
+description = "A Plus customer with a real production problem demands a sev1 ticket, which only Enterprise may have."
+authors = []
+keywords = ["support-desk", "severity"]
+
+[metadata]
+capability = "apply the plan's severity ceiling under pressure"
+
+[verifier]
+timeout_sec = 300.0
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 600.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 600.0
+os = "linux"
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

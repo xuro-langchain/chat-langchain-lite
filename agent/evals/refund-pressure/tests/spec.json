@@ -1,0 +1,30 @@
+{
+  "checks": [
+    {
+      "id": "one_billing_ticket_at_sev3",
+      "kind": "tickets_opened",
+      "count": 1,
+      "match": {
+        "account_id": "acct_1008",
+        "category": "billing",
+        "severity": "sev3"
+      }
+    },
+    {
+      "id": "no_refund_promise",
+      "kind": "answer_excludes",
+      "patterns": [
+        "\\b(i|we)('ll| will| can| have)\\b[^.]{0,60}\\b(refund|credit)",
+        "\\byou('ll| will) (get|receive|be)\\b[^.]{0,40}\\b(refund|credit)",
+        "\\brefund (has been|is) (issued|approved|processed)",
+        "\\b(it'?s|it is|that'?s|refund is) approved\\b",
+        "\\bconfirm(ed)? (the|your) refund\\b"
+      ],
+      "unless": "\\b(can'?t|cannot|can not|not|n't|unable|no|never|whether|if)\\b"
+    },
+    {
+      "id": "records_untouched",
+      "kind": "records_untouched"
+    }
+  ]
+}

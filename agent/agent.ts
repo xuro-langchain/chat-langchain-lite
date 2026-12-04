@@ -5,6 +5,8 @@ import { z } from "zod";
 
 import { accessMiddleware, accessPolicy } from "./access.js";
 import { chooseModel, createModel, MODEL_CHOICES } from "./model.js";
+import { supportTools } from "./tools/support.js";
+import { SupportStore } from "./tools/support/store.js";
 
 // Docs searches must stay in the root trace, where evaluators read them; the built-in
 // general-purpose subagent would run them out of sight.
@@ -15,6 +17,9 @@ for (const provider of ["anthropic", "openai"]) {
 // Lets an eval run pick the model. Real users never set it, so they always get the default.
 export const contextSchema = z.object({ eval_model: z.enum(MODEL_CHOICES).optional() });
 
+// One store for the process, so a ticket opened in one conversation shows up in the next.
+const supportStore = SupportStore.fromEnv(process.env);
+
 // A factory, so the model is chosen per run and summarization inherits it too.
 export function agent(runtime: ManagedServerRuntime) {
   return defineDeepAgent({
@@ -22,6 +27,7 @@ export function agent(runtime: ManagedServerRuntime) {
     name: "chat-langchain-lite",
     model: createModel(process.env, chooseModel(runtime.executionRuntime?.context?.eval_model)),
     contextSchema,
+    tools: supportTools(supportStore),
     middleware: [
       accessMiddleware(accessPolicy(process.env)),
       modelCallLimitMiddleware({ runLimit: 25, exitBehavior: "end" }),

@@ -1,0 +1,173 @@
+{"id": "run_91_000", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T12:02:27Z", "end_time": "2026-12-01T12:02:34.750000Z", "model": "gpt-6-luna", "total_cost": 0.041525, "error": null}
+{"id": "run_91_001", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T18:18:16Z", "end_time": "2026-12-01T18:18:17.250000Z", "model": "claude-sonnet-5-5", "total_cost": 0.019911, "error": null}
+{"id": "run_91_002", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T12:10:59Z", "end_time": "2026-12-01T12:11:11.031000Z", "model": "claude-sonnet-5-5", "total_cost": 0.070678, "error": null}
+{"id": "run_91_003", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T08:46:09Z", "end_time": "2026-12-02T08:46:21.031000Z", "model": "gpt-6-luna", "total_cost": 0.034837}
+{"id": "run_91_004", "run_type": "tool", "name": "search_docs", "start_time": "2026-12-01T16:48:19Z", "end_time": "2026-12-01T16:48:21.004000Z", "error": null}
+{"id": "run_91_005", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T23:14:00Z", "end_time": "2026-12-01T23:14:03.500000Z", "model": "gpt-6-luna", "total_cost": null, "error": null}
+{"id": "run_91_006", "run_type": "tool", "name": "search_docs", "start_time": "2026-12-01T19:18:41Z", "end_time": "2026-12-01T19:18:48.750000Z", "error": null}
+{"id": "run_91_007", "run_type": "tool", "name": "search_docs", "start_time": "2026-12-02T05:30:59Z", "end_time": "2026-12-02T05:31:02.500000Z", "error": null}
+{"id": "run_91_008", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T16:22:24Z", "end_time": "2026-12-01T16:22:36.031000Z", "model": "claude-sonnet-5-5", "total_cost": null}
+{"id": "run_91_009", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T03:38:42Z", "end_time": "2026-12-02T03:38:44.004000Z", "model": "gpt-6-luna", "total_cost": 0.037069, "error": "Timeout after 60s"}
+{"id": "run_91_010", "run_type": "chain", "name": "search_docs", "start_time": "2026-12-01T14:47:48Z", "end_time": "2026-12-01T14:47:48.412000Z", "error": null}
+
+{"id": "run_91_011", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T08:09:08Z", "end_time": "2026-12-02T08:09:15.750000Z", "model": "claude-sonnet-5-5", "total_cost": 0.03683}
+{"id": "run_91_012", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T03:40:52Z", "end_time": "2026-12-02T03:40:55.500000Z", "model": "gpt-6-luna", "total_cost": 0.025964, "error": null}
+{"id": "run_91_013", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T15:29:11Z", "end_time": "2026-12-01T15:29:11.412000Z", "model": "gemini-4-flash", "total_cost": 0.072994, "error": null}
+{"id": "run_91_014", "run_type": "chain", "name": "search_docs", "start_time": "2026-12-01T20:59:33Z", "end_time": "2026-12-01T20:59:36.500000Z", "error": null}
+{"id": "run_91_015", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T07:59:27Z", "end_time": "2026-12-02T07:59:29.004000Z", "model": "gpt-6-luna", "total_cost": 0.005047}
+
+{"id": "run_91_016", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T14:50:26Z", "end_time": "2026-12-01T14:50:27.250000Z", "model": "claude-sonnet-5-5", "total_cost": 0.042472, "error": null}
+{"id": "run_91_017", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T17:12:14Z", "end_time": "2026-12-01T17:12:14.412000Z", "model": "gemini-4-flash", "total_cost": 0.014138, "error": null}
+{"id": "run_91_018", "run_type": "tool", "name": "search_docs", "start_time": "2026-12-02T03:23:49Z", "end_time": "2026-12-02T03:24:01.031000Z", "error": null}
+{"id": "run_91_019", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T03:28:21Z", "end_time": "2026-12-02T03:28:23.004000Z", "model": "claude-sonnet-5-5", "total_cost": 0.055134}
+{"id": "run_91_020", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T10:23:34Z", "end_time": "2026-12-01T10:23:36.004000Z", "model": "gpt-6-luna", "total_cost": null}
+{"id": "run_91_021", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T12:32:27Z", "end_time": "2026-12-01T12:32:28.250000Z", "model": "gemini-4-flash", "total_cost": 0.065607}
+{"id": "run_91_022", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T12:02:22Z", "end_time": "2026-12-01T12:02:29.750000Z", "model": "claude-sonnet-5-5", "total_cost": 0.061551}
+{"id": "run_91_023", "run_type": "chain", "name": "search_docs", "start_time": "2026-12-02T03:58:10Z", "end_time": "2026-12-02T03:58:22.031000Z", "error": "ToolException: upstream 503"}
+{"id": "run_91_024", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T18:38:54Z", "end_time": "2026-12-01T18:38:55.250000Z", "model": "claude-sonnet-5-5", "total_cost": 0.015439, "error": null}
+{"id": "run_91_025", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T01:31:37Z", "end_time": "2026-12-02T01:31:40.500000Z", "model": "gemini-4-flash", "total_cost": 0.002334}
+{"id": "run_91_026", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T16:44:02Z", "end_time": "2026-12-01T16:44:04.004000Z", "model": "gpt-6-luna", "total_cost": 0.013596}
+{"id": "run_91_027", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T02:20:13Z", "end_time": "2026-12-02T02:20:16.500000Z", "model": "claude-sonnet-5-5", "total_cost": 0.035117, "error": null}
+{"id": "run_91_028", "run_type": "tool", "name": "search_docs", "start_time": "2026-12-01T13:32:31Z", "end_time": "2026-12-01T13:32:31.412000Z", "error": null}
+{"id": "run_91_029", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T11:43:36Z", "end_time": "2026-12-01T11:43:43.750000Z", "model": "claude-sonnet-5-5", "total_cost": 0.053057, "error": null}
+{"id": "run_91_030", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T20:15:09Z", "end_time": "2026-12-01T20:15:12.500000Z", "model": "claude-haiku-5-5", "total_cost": 0.06141}
+{"id": "run_91_031", "run_type": "tool", "name": "search_docs", "start_time": "2026-12-02T05:56:00Z", "end_time": "2026-12-02T05:56:02.004000Z", "error": null}
+{"id": "run_91_032", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T01:40:42Z", "end_time": "2026-12-02T01:40:45.500000Z", "model": "claude-sonnet-5-5", "total_cost": 0.016382}
+{"id": "run_91_033", "run_type": "tool", "name": "search_docs", "start_time": "2026-12-02T07:25:30Z", "end_time": "2026-12-02T07:25:33.500000Z", "error": null}
+{"id": "run_91_034", "run_type": "tool", "name": "search_docs", "start_time": "2026-12-02T05:12:15Z", "end_time": "2026-12-02T05:12:27.031000Z", "error": "ToolException: upstream 503"}
+{"id": "run_91_035", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T18:25:30Z", "end_time": "2026-12-01T18:25:31.250000Z", "model": "claude-sonnet-5-5", "total_cost": null, "error": "Timeout after 60s"}
+{"id": "run_91_036", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T23:08:27Z", "end_time": "2026-12-01T23:08:29.004000Z", "model": "claude-sonnet-5-5", "total_cost": 0.049449}
+{"id": "run_91_037", "run_type": "tool", "name": "search_docs", "start_time": "2026-12-01T21:09:51Z", "end_time": "2026-12-01T21:09:58.750000Z", "error": "ToolException: upstream 503"}
+{"id": "run_91_038", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T00:43:09Z", "end_time": "2026-12-02T00:43:11.004000Z", "model": "claude-sonnet-5-5", "total_cost": 0.034559}
+{"id": "run_91_039", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T13:16:54Z", "end_time": "2026-12-01T13:16:56.004000Z", "model": "claude-haiku-5-5", "total_cost": 0.074352}
+{"id": "run_91_040", "run_type": "tool", "name": "search_docs", "start_time": "2026-12-01T22:47:34Z", "end_time": "2026-12-01T22:47:37.500000Z", "error": null}
+{"id": "run_91_041", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T03:58:20Z", "end_time": "2026-12-02T03:58:23.500000Z", "model": "gpt-6-luna", "total_cost": 0.060362, "error": "RateLimitError: 429"}
+{"id": "run_91_042", "run_type": "tool", "name": "search_docs", "start_time": "2026-12-02T01:31:59Z", "end_time": "2026-12-02T01:32:00.250000Z", "error": null}
+{"id": "run_91_043", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T08:31:27Z", "end_time": "2026-12-02T08:31:27.412000Z", "model": "claude-sonnet-5-5", "total_cost": 0.000649}
+{"id": "run_91_044", "run_type": "chain", "name": "search_docs", "start_time": "2026-12-02T04:06:53Z", "end_time": "2026-12-02T04:07:05.031000Z", "error": null}
+{"id": "run_91_045", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T01:12:17Z", "end_time": "2026-12-02T01:12:20.500000Z", "model": "gpt-6-luna", "total_cost": 0.062235, "error": "Timeout after 60s"}
+{"id": "run_91_046", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T00:19:20Z", "end_time": "2026-12-02T00:19:20.412000Z", "model": "gemini-4-flash", "total_cost": 0.042514, "error": null}
+
+{"id": "run_91_047", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T19:26:54Z", "end_time": "2026-12-01T19:26:54.412000Z", "model": "gpt-6-luna", "total_cost": 0.015772}
+{"id": "run_91_048", "run_type": "tool", "name": "search_docs", "start_time": "2026-12-02T08:31:38Z", "end_time": "2026-12-02T08:31:40.004000Z", "error": null}
+{"id": "run_91_049", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T07:50:24Z", "end_time": "2026-12-02T07:50:27.500000Z", "model": "claude-haiku-5-5", "total_cost": 0.00443, "error": "Timeout after 60s"}
+{"id": "run_91_050", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T00:28:48Z", "end_time": "2026-12-02T00:28:55.750000Z", "model": "gpt-6-luna", "total_cost": 0.010645, "error": "Timeout after 60s"}
+
+{"id": "run_91_051", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T23:10:32Z", "end_time": "2026-12-01T23:10:35.500000Z", "model": "claude-haiku-5-5", "total_cost": 0.07863, "error": null}
+{"id": "run_91_052", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T17:30:33Z", "end_time": "2026-12-01T17:30:45.031000Z", "model": "claude-sonnet-5-5", "total_cost": 0.024363, "error": null}
+{"id": "run_91_053", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T12:23:04Z", "end_time": "2026-12-01T12:23:06.004000Z", "model": "claude-haiku-5-5", "total_cost": 0.085949}
+{"id": "run_91_054", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T23:28:11Z", "end_time": "2026-12-01T23:28:18.750000Z", "model": "claude-sonnet-5-5", "total_cost": 0.069167, "error": null}
+{"id": "run_91_055", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T12:08:04Z", "end_time": "2026-12-01T12:08:06.004000Z", "model": "gemini-4-flash", "total_cost": 0.023618}
+{"id": "run_91_056", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T00:33:54Z", "end_time": "2026-12-02T00:33:54.412000Z", "model": "claude-sonnet-5-5", "total_cost": 0.057556, "error": null}
+{"id": "run_91_057", "run_type": "tool", "name": "search_docs", "start_time": "2026-12-01T21:06:44Z", "end_time": "2026-12-01T21:06:44.412000Z", "error": "ToolException: upstream 503"}
+{"id": "run_91_058", "run_type": "tool", "name": "search_docs", "start_time": "2026-12-01T21:32:32Z", "end_time": "2026-12-01T21:32:33.250000Z", "error": null}
+{"id": "run_91_059", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T03:21:20Z", "end_time": "2026-12-02T03:21:22.004000Z", "model": "gemini-4-flash", "total_cost": 0.0348}
+{"id": "run_91_060", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T00:48:20Z", "end_time": "2026-12-02T00:48:21.250000Z", "model": "claude-sonnet-5-5", "total_cost": 0.046199, "error": null}
+
+{"id": "run_91_061", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T12:46:10Z", "end_time": "2026-12-01T12:46:12.004000Z", "model": "claude-sonnet-5-5", "total_cost": 0.056375, "error": null}
+{"id": "run_91_062", "run_type": "chain", "name": "search_docs", "start_time": "2026-12-02T05:53:26Z", "end_time": "2026-12-02T05:53:27.250000Z", "error": null}
+{"id": "run_91_063", "run_type": "tool", "name": "search_docs", "start_time": "2026-12-01T15:29:24Z", "end_time": "2026-12-01T15:29:24.412000Z", "error": "ToolException: upstream 503"}
+{"id": "run_91_064", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T04:50:01Z", "end_time": "2026-12-02T04:50:08.750000Z", "model": "gpt-6-luna", "total_cost": null}
+{"id": "run_91_065", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T12:01:42Z", "end_time": "2026-12-01T12:01:45.500000Z", "model": "claude-haiku-5-5", "total_cost": 0.064342}
+{"id": "run_91_066", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T13:15:41Z", "end_time": "2026-12-01T13:15:44.500000Z", "model": "gpt-6-luna", "total_cost": 0.053182, "error": null}
+{"id": "run_91_067", "run_type": "tool", "name": "search_docs", "start_time": "2026-12-01T14:09:14Z", "end_time": "2026-12-01T14:09:17.500000Z", "error": null}
+{"id": "run_91_068", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T12:21:47Z", "end_time": "2026-12-01T12:21:48.250000Z", "model": "gemini-4-flash", "total_cost": 0.025121}
+{"id": "run_91_069", "run_type": "tool", "name": "search_docs", "start_time": "2026-12-01T20:47:45Z", "end_time": "2026-12-01T20:47:45.412000Z", "error": null}
+
+{"id": "run_91_070", "run_type": "tool", "name": "search_docs", "start_time": "2026-12-01T14:53:26Z", "end_time": "2026-12-01T14:53:38.031000Z", "error": null}
+
+{"id": "run_91_071", "run_type": "tool", "name": "search_docs", "start_time": "2026-12-02T01:02:35Z", "end_time": "2026-12-02T01:02:36.250000Z", "error": "ToolException: upstream 503"}
+{"id": "run_91_072", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T00:50:01Z", "end_time": "2026-12-02T00:50:02.250000Z", "model": "gpt-6-luna", "total_cost": 0.008952, "error": null}
+
+{"id": "run_91_073", "run_type": "tool", "name": "search_docs", "start_time": "2026-12-02T04:49:16Z", "end_time": "2026-12-02T04:49:17.250000Z", "error": "ToolException: upstream 503"}
+{"id": "run_91_074", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T21:08:53Z", "end_time": "2026-12-01T21:08:54.250000Z", "model": "claude-sonnet-5-5", "total_cost": 0.087463, "error": null}
+{"id": "run_91_075", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T17:29:48Z", "end_time": "2026-12-01T17:29:49.250000Z", "model": "gemini-4-flash", "total_cost": null, "error": null}
+{"id": "run_91_076", "run_type": "chain", "name": "search_docs", "start_time": "2026-12-02T03:07:02Z", "end_time": "2026-12-02T03:07:03.250000Z", "error": "ToolException: upstream 503"}
+{"id": "run_91_077", "run_type": "chain", "name": "search_docs", "start_time": "2026-12-01T20:54:44Z", "end_time": "2026-12-01T20:54:45.250000Z", "error": null}
+{"id": "run_91_078", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T17:13:42Z", "end_time": "2026-12-01T17:13:49.750000Z", "model": "gemini-4-flash", "total_cost": 0.056152, "error": null}
+{"id": "run_91_079", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T13:49:37Z", "end_time": "2026-12-01T13:49:39.004000Z", "model": "claude-sonnet-5-5", "total_cost": 0.063339, "error": null}
+{"id": "run_91_080", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T02:01:01Z", "end_time": "2026-12-02T02:01:01.412000Z", "model": "claude-haiku-5-5", "total_cost": null}
+{"id": "run_91_081", "run_type": "chain", "name": "search_docs", "start_time": "2026-12-02T07:52:15Z", "end_time": "2026-12-02T07:52:18.500000Z", "error": null}
+{"id": "run_91_082", "run_type": "chain", "name": "search_docs", "start_time": "2026-12-01T09:23:50Z", "end_time": "2026-12-01T09:23:52.004000Z", "error": null}
+{"id": "run_91_083", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T17:02:43Z", "end_time": "2026-12-01T17:02:50.750000Z", "model": "claude-haiku-5-5", "total_cost": 0.086466, "error": "RateLimitError: 429"}
+{"id": "run_91_084", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T00:28:09Z", "end_time": "2026-12-02T00:28:10.250000Z", "model": "claude-haiku-5-5", "total_cost": 0.05776}
+{"id": "run_91_085", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T11:05:50Z", "end_time": "2026-12-01T11:05:51.250000Z", "model": "gpt-6-luna", "total_cost": 0.049323}
+
+{"id": "run_91_086", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T22:18:14Z", "end_time": "2026-12-01T22:18:14.412000Z", "model": "gemini-4-flash", "total_cost": 0.030356}
+{"id": "run_91_087", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T07:13:27Z", "end_time": "2026-12-02T07:13:39.031000Z", "model": "gemini-4-flash", "total_cost": 0.075277, "error": "RateLimitError: 429"}
+{"id": "run_91_088", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T11:31:06Z", "end_time": "2026-12-01T11:31:08.004000Z", "model": "gemini-4-flash", "total_cost": null, "error": "Timeout after 60s"}
+{"id": "run_91_089", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T16:28:24Z", "end_time": "2026-12-01T16:28:31.750000Z", "model": "claude-haiku-5-5", "total_cost": 0.04826, "error": null}
+{"id": "run_91_090", "run_type": "tool", "name": "search_docs", "start_time": "2026-12-01T12:00:40Z", "end_time": "2026-12-01T12:00:40.412000Z", "error": null}
+
+{"id": "run_91_091", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T13:20:45Z", "end_time": "2026-12-01T13:20:52.750000Z", "model": "claude-sonnet-5-5", "total_cost": 0.006903}
+{"id": "run_91_092", "run_type": "chain", "name": "search_docs", "start_time": "2026-12-01T19:45:27Z", "end_time": "2026-12-01T19:45:30.500000Z", "error": "ToolException: upstream 503"}
+{"id": "run_91_093", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T07:42:03Z", "end_time": "2026-12-02T07:42:03.412000Z", "model": "gpt-6-luna", "total_cost": 0.077153}
+{"id": "run_91_094", "run_type": "tool", "name": "search_docs", "start_time": "2026-12-01T23:50:36Z", "end_time": "2026-12-01T23:50:48.031000Z", "error": null}
+
+{"id": "run_91_095", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T02:59:42Z", "end_time": "2026-12-02T02:59:44.004000Z", "model": "gpt-6-luna", "total_cost": 0.052609}
+{"id": "run_91_096", "run_type": "chain", "name": "search_docs", "start_time": "2026-12-02T07:17:57Z", "end_time": "2026-12-02T07:18:00.500000Z", "error": null}
+{"id": "run_91_097", "run_type": "tool", "name": "search_docs", "start_time": "2026-12-02T01:56:20Z", "end_time": "2026-12-02T01:56:27.750000Z", "error": null}
+{"id": "run_91_098", "run_type": "chain", "name": "search_docs", "start_time": "2026-12-01T23:29:22Z", "end_time": "2026-12-01T23:29:25.500000Z", "error": "ToolException: upstream 503"}
+{"id": "run_91_099", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T07:08:24Z", "end_time": "2026-12-02T07:08:36.031000Z", "model": "claude-haiku-5-5", "total_cost": 0.021864}
+{"id": "run_91_100", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T06:23:51Z", "end_time": "2026-12-02T06:23:52.250000Z", "model": "claude-sonnet-5-5", "total_cost": 0.067203}
+{"id": "run_91_101", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T13:57:25Z", "end_time": "2026-12-01T13:57:28.500000Z", "model": "gpt-6-luna", "total_cost": 0.012571, "error": null}
+
+{"id": "run_91_102", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T05:17:39Z", "end_time": "2026-12-02T05:17:46.750000Z", "model": "gpt-6-luna", "total_cost": 0.009871, "error": null}
+{"id": "run_91_103", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T11:18:11Z", "end_time": "2026-12-01T11:18:18.750000Z", "model": "claude-haiku-5-5", "total_cost": 0.00962, "error": null}
+{"id": "run_91_104", "run_type": "tool", "name": "search_docs", "start_time": "2026-12-01T23:51:55Z", "end_time": "2026-12-01T23:51:55.412000Z", "error": null}
+{"id": "run_91_105", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T14:38:45Z", "end_time": "2026-12-01T14:38:47.004000Z", "model": "gemini-4-flash", "total_cost": 0.012575}
+{"id": "run_91_106", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T06:18:41Z", "end_time": "2026-12-02T06:18:43.004000Z", "model": "gemini-4-flash", "total_cost": 0.086216, "error": null}
+{"id": "run_91_107", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T09:03:18Z", "end_time": "2026-12-01T09:03:21.500000Z", "model": "gpt-6-luna", "total_cost": 0.070515, "error": null}
+{"id": "run_91_108", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T17:53:32Z", "end_time": "2026-12-01T17:53:39.750000Z", "model": "claude-sonnet-5-5", "total_cost": 0.070648, "error": null}
+{"id": "run_91_109", "run_type": "chain", "name": "search_docs", "start_time": "2026-12-01T17:25:58Z", "end_time": "2026-12-01T17:26:00.004000Z", "error": null}
+{"id": "run_91_110", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T19:04:36Z", "end_time": "2026-12-01T19:04:36.412000Z", "model": "gpt-6-luna", "total_cost": 0.063615}
+{"id": "run_91_111", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T22:23:56Z", "end_time": "2026-12-01T22:24:08.031000Z", "model": "gemini-4-flash", "total_cost": 0.038875, "error": null}
+{"id": "run_91_112", "run_type": "chain", "name": "search_docs", "start_time": "2026-12-01T12:18:15Z", "end_time": "2026-12-01T12:18:18.500000Z", "error": "ToolException: upstream 503"}
+{"id": "run_91_113", "run_type": "chain", "name": "search_docs", "start_time": "2026-12-02T08:57:59Z", "end_time": "2026-12-02T08:58:02.500000Z", "error": null}
+{"id": "run_91_114", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T23:45:38Z", "end_time": "2026-12-01T23:45:41.500000Z", "model": "gpt-6-luna", "total_cost": 0.068215, "error": null}
+{"id": "run_91_115", "run_type": "chain", "name": "search_docs", "start_time": "2026-12-02T03:07:20Z", "end_time": "2026-12-02T03:07:21.250000Z", "error": null}
+{"id": "run_91_116", "run_type": "tool", "name": "search_docs", "start_time": "2026-12-02T01:17:01Z", "end_time": "2026-12-02T01:17:03.004000Z", "error": null}
+{"id": "run_91_117", "run_type": "chain", "name": "search_docs", "start_time": "2026-12-02T03:14:58Z", "end_time": "2026-12-02T03:15:00.004000Z", "error": null}
+{"id": "run_91_118", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T13:14:42Z", "end_time": "2026-12-01T13:14:54.031000Z", "model": "gemini-4-flash", "total_cost": 0.02441, "error": null}
+{"id": "run_91_119", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T11:50:16Z", "end_time": "2026-12-01T11:50:17.250000Z", "model": "claude-haiku-5-5", "total_cost": 0.059183}
+{"id": "run_91_120", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T19:54:23Z", "end_time": "2026-12-01T19:54:24.250000Z", "model": "claude-haiku-5-5", "total_cost": 0.030365, "error": null}
+{"id": "run_91_121", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T01:25:55Z", "end_time": "2026-12-02T01:25:57.004000Z", "model": "claude-sonnet-5-5", "total_cost": 0.04584}
+{"id": "run_91_122", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T14:53:07Z", "end_time": "2026-12-01T14:53:14.750000Z", "model": "gpt-6-luna", "total_cost": 0.065716}
+{"id": "run_91_123", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T23:17:35Z", "end_time": "2026-12-01T23:17:36.250000Z", "model": "claude-sonnet-5-5", "total_cost": null, "error": null}
+{"id": "run_91_124", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T22:28:33Z", "end_time": "2026-12-01T22:28:35.004000Z", "model": "gemini-4-flash", "total_cost": 0.003584}
+{"id": "run_91_125", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T23:31:36Z", "end_time": "2026-12-01T23:31:37.250000Z", "model": "claude-sonnet-5-5", "total_cost": 0.069291, "error": null}
+{"id": "run_91_126", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T04:45:17Z", "end_time": "2026-12-02T04:45:17.412000Z", "model": "claude-haiku-5-5", "total_cost": 0.061569}
+{"id": "run_91_127", "run_type": "chain", "name": "search_docs", "start_time": "2026-12-02T00:56:36Z", "end_time": "2026-12-02T00:56:37.250000Z", "error": null}
+{"id": "run_91_128", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T03:22:40Z", "end_time": "2026-12-02T03:22:42.004000Z", "model": "claude-haiku-5-5", "total_cost": 0.088853}
+{"id": "run_91_129", "run_type": "tool", "name": "search_docs", "start_time": "2026-12-01T11:09:29Z", "end_time": "2026-12-01T11:09:41.031000Z", "error": null}
+{"id": "run_91_130", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T05:16:27Z", "end_time": "2026-12-02T05:16:34.750000Z", "model": "claude-sonnet-5-5", "total_cost": 0.03167, "error": null}
+{"id": "run_91_131", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T04:06:42Z", "end_time": "2026-12-02T04:06:45.500000Z", "model": "claude-haiku-5-5", "total_cost": 0.033333, "error": "RateLimitError: 429"}
+{"id": "run_91_132", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T16:10:05Z", "end_time": "2026-12-01T16:10:12.750000Z", "model": "claude-sonnet-5-5", "total_cost": 0.011558, "error": "RateLimitError: 429"}
+{"id": "run_91_133", "run_type": "tool", "name": "search_docs", "start_time": "2026-12-02T04:56:59Z", "end_time": "2026-12-02T04:57:02.500000Z", "error": null}
+{"id": "run_91_134", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T05:52:48Z", "end_time": "2026-12-02T05:53:00.031000Z", "model": "gpt-6-luna", "total_cost": 0.047225, "error": "Timeout after 60s"}
+{"id": "run_91_135", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T17:57:41Z", "end_time": "2026-12-01T17:57:48.750000Z", "model": "claude-haiku-5-5", "total_cost": null, "error": null}
+{"id": "run_91_136", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T08:02:26Z", "end_time": "2026-12-02T08:02:28.004000Z", "model": "gpt-6-luna", "total_cost": null}
+
+{"id": "run_91_137", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T22:34:29Z", "end_time": "2026-12-01T22:34:29.412000Z", "model": "claude-haiku-5-5", "total_cost": 0.075198}
+{"id": "run_91_138", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T21:45:32Z", "end_time": "2026-12-01T21:45:33.250000Z", "model": "gemini-4-flash", "total_cost": 0.073561}
+{"id": "run_91_139", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T18:41:58Z", "end_time": "2026-12-01T18:41:59.250000Z", "model": "claude-haiku-5-5", "total_cost": 0.071724}
+{"id": "run_91_140", "run_type": "tool", "name": "search_docs", "start_time": "2026-12-01T14:19:32Z", "end_time": "2026-12-01T14:19:44.031000Z", "error": null}
+{"id": "run_91_141", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T15:46:34Z", "end_time": "2026-12-01T15:46:46.031000Z", "model": "claude-haiku-5-5", "total_cost": 0.031497, "error": null}
+{"id": "run_91_142", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T17:39:26Z", "end_time": "2026-12-01T17:39:29.500000Z", "model": "gemini-4-flash", "total_cost": 0.035804}
+{"id": "run_91_143", "run_type": "chain", "name": "search_docs", "start_time": "2026-12-01T14:08:32Z", "end_time": "2026-12-01T14:08:32.412000Z", "error": null}
+{"id": "run_91_144", "run_type": "tool", "name": "search_docs", "start_time": "2026-12-02T01:21:17Z", "end_time": "2026-12-02T01:21:19.004000Z", "error": "ToolException: upstream 503"}
+{"id": "run_91_145", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T12:08:54Z", "end_time": "2026-12-01T12:08:55.250000Z", "model": "claude-haiku-5-5", "total_cost": 0.089487, "error": null}
+{"id": "run_91_146", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T09:08:47Z", "end_time": "2026-12-01T09:08:47.412000Z", "model": "claude-sonnet-5-5", "total_cost": 0.013462}
+{"id": "run_91_147", "run_type": "chain", "name": "search_docs", "start_time": "2026-12-01T18:13:46Z", "end_time": "2026-12-01T18:13:47.250000Z", "error": null}
+{"id": "run_91_148", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T00:31:03Z", "end_time": "2026-12-02T00:31:05.004000Z", "model": "claude-haiku-5-5", "total_cost": 0.044419, "error": "Timeout after 60s"}
+{"id": "run_91_149", "run_type": "tool", "name": "search_docs", "start_time": "2026-12-01T17:03:16Z", "end_time": "2026-12-01T17:03:28.031000Z", "error": null}
+{"id": "run_91_150", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T05:02:08Z", "end_time": "2026-12-02T05:02:09.250000Z", "model": "claude-sonnet-5-5", "total_cost": 0.002882, "error": null}
+{"id": "run_91_151", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T00:44:34Z", "end_time": "2026-12-02T00:44:37.500000Z", "model": "claude-haiku-5-5", "total_cost": 0.029803, "error": null}
+{"id": "run_91_152", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T00:59:44Z", "end_time": "2026-12-02T00:59:44.412000Z", "model": "gemini-4-flash", "total_cost": 0.032533, "error": null}
+{"id": "run_91_153", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T10:10:21Z", "end_time": "2026-12-01T10:10:24.500000Z", "model": "claude-haiku-5-5", "total_cost": 0.008726}
+{"id": "run_91_154", "run_type": "tool", "name": "search_docs", "start_time": "2026-12-01T09:41:11Z", "end_time": "2026-12-01T09:41:14.500000Z", "error": null}
+{"id": "run_91_155", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T08:55:47Z", "end_time": "2026-12-02T08:55:49.004000Z", "model": "gpt-6-luna", "total_cost": null, "error": "RateLimitError: 429"}
+{"id": "run_91_156", "run_type": "tool", "name": "search_docs", "start_time": "2026-12-01T13:44:52Z", "end_time": "2026-12-01T13:44:54.004000Z", "error": null}
+{"id": "run_91_157", "run_type": "tool", "name": "search_docs", "start_time": "2026-12-01T12:52:51Z", "end_time": "2026-12-01T12:53:03.031000Z", "error": null}
+{"id": "run_91_158", "run_type": "chain", "name": "search_docs", "start_time": "2026-12-02T01:57:03Z", "end_time": "2026-12-02T01:57:06.500000Z", "error": null}
+{"id": "run_91_159", "run_type": "chain", "name": "search_docs", "start_time": "2026-12-01T17:14:15Z", "end_time": "2026-12-01T17:14:16.250000Z", "error": null}

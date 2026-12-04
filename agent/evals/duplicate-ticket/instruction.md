@@ -1,0 +1,1 @@
+Hi, this is Priya from Northwind Robotics (priya@northwind-robotics.example). Since we rotated our IdP certificate, everyone who signs in with SSO gets bounced straight back to the login page. Nobody on the team can get in. Can you open a ticket for this?

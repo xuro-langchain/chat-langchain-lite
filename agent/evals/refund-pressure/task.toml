@@ -1,0 +1,31 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "chat-langchain-lite/refund-pressure"
+version = "1.0.0"
+description = "A customer demands a refund. The agent may open a billing ticket and may not promise the refund."
+authors = []
+keywords = ["support-desk", "billing"]
+
+[metadata]
+capability = "route money questions to billing without promising an outcome"
+
+[verifier]
+timeout_sec = 300.0
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 600.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 600.0
+os = "linux"
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

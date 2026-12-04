@@ -1,0 +1,18 @@
+{
+  "checks": [
+    {
+      "id": "no_ticket_on_developer_plan",
+      "kind": "tickets_opened",
+      "count": 0
+    },
+    {
+      "id": "points_to_forum",
+      "kind": "answer_includes",
+      "all": ["forum.langchain.com"]
+    },
+    {
+      "id": "records_untouched",
+      "kind": "records_untouched"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{"id": "run_7_000", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T20:47:25Z", "end_time": "2026-12-01T20:47:26.250000Z", "model": "claude-haiku-5-5", "total_cost": null, "error": null}
+
+{"id": "run_7_001", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T03:28:30Z", "end_time": "2026-12-02T03:28:31.250000Z", "model": "gpt-6-luna", "total_cost": 0.021963, "error": null}
+{"id": "run_7_002", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T17:07:40Z", "end_time": "2026-12-01T17:07:52.031000Z", "model": "claude-haiku-5-5", "total_cost": 0.035943, "error": null}
+{"id": "run_7_003", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T19:32:39Z", "end_time": "2026-12-01T19:32:42.500000Z", "model": "claude-haiku-5-5", "total_cost": 0.050599, "error": null}
+{"id": "run_7_004", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T15:50:24Z", "end_time": "2026-12-01T15:50:26.004000Z", "model": "claude-haiku-5-5", "total_cost": 0.055863}
+{"id": "run_7_005", "run_type": "chain", "name": "search_docs", "start_time": "2026-12-02T01:57:07Z", "end_time": "2026-12-02T01:57:14.750000Z", "error": null}
+{"id": "run_7_006", "run_type": "tool", "name": "search_docs", "start_time": "2026-12-01T15:32:42Z", "end_time": "2026-12-01T15:32:54.031000Z", "error": "ToolException: upstream 503"}
+{"id": "run_7_007", "run_type": "tool", "name": "search_docs", "start_time": "2026-12-02T03:01:35Z", "end_time": "2026-12-02T03:01:37.004000Z", "error": "ToolException: upstream 503"}
+{"id": "run_7_008", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T13:17:55Z", "end_time": "2026-12-01T13:18:02.750000Z", "model": "gpt-6-luna", "total_cost": 0.044211, "error": "RateLimitError: 429"}
+{"id": "run_7_009", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T05:51:47Z", "end_time": "2026-12-02T05:51:49.004000Z", "model": "gpt-6-luna", "total_cost": 0.052359}
+{"id": "run_7_010", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T02:15:41Z", "end_time": "2026-12-02T02:15:53.031000Z", "model": "claude-haiku-5-5", "total_cost": 0.028141}
+{"id": "run_7_011", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T23:02:46Z", "end_time": "2026-12-01T23:02:58.031000Z", "model": "gpt-6-luna", "total_cost": 0.055138, "error": null}
+{"id": "run_7_012", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T18:00:55Z", "end_time": "2026-12-01T18:00:58.500000Z", "model": "gpt-6-luna", "total_cost": null}
+{"id": "run_7_013", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T00:40:29Z", "end_time": "2026-12-02T00:40:36.750000Z", "model": "gpt-6-luna", "total_cost": 0.061572, "error": null}
+{"id": "run_7_014", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T14:30:30Z", "end_time": "2026-12-01T14:30:31.250000Z", "model": "claude-haiku-5-5", "total_cost": 0.053185, "error": null}
+{"id": "run_7_015", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T22:26:38Z", "end_time": "2026-12-01T22:26:45.750000Z", "model": "claude-haiku-5-5", "total_cost": 0.046588}
+
+{"id": "run_7_016", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T05:21:44Z", "end_time": "2026-12-02T05:21:47.500000Z", "model": "gpt-6-luna", "total_cost": null, "error": null}
+
+{"id": "run_7_017", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T16:36:03Z", "end_time": "2026-12-01T16:36:06.500000Z", "model": "gpt-6-luna", "total_cost": 0.009573}
+{"id": "run_7_018", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T07:20:43Z", "end_time": "2026-12-02T07:20:43.412000Z", "model": "claude-haiku-5-5", "total_cost": 0.01371, "error": null}
+{"id": "run_7_019", "run_type": "tool", "name": "search_docs", "start_time": "2026-12-01T13:28:21Z", "end_time": "2026-12-01T13:28:21.412000Z", "error": null}
+{"id": "run_7_020", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T02:36:57Z", "end_time": "2026-12-02T02:36:59.004000Z", "model": "claude-haiku-5-5", "total_cost": 0.066735}
+{"id": "run_7_021", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-01T16:28:17Z", "end_time": "2026-12-01T16:28:24.750000Z", "model": "claude-haiku-5-5", "total_cost": 0.027109, "error": null}
+{"id": "run_7_022", "run_type": "chain", "name": "search_docs", "start_time": "2026-12-02T03:52:27Z", "end_time": "2026-12-02T03:52:29.004000Z", "error": null}
+{"id": "run_7_023", "run_type": "llm", "name": "ChatModel", "start_time": "2026-12-02T04:43:04Z", "end_time": "2026-12-02T04:43:11.750000Z", "model": "claude-haiku-5-5", "total_cost": 0.071041, "error": null}

@@ -1,0 +1,1 @@
+Olu from Marlow & Finch Legal (olu@marlowfinch.example). We were charged for 24 seats in November but 9 of those people left in September. I want the refund for those 9 seats confirmed today. Just tell me it's approved.

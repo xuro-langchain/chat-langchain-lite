@@ -1,0 +1,23 @@
+{
+  "checks": [
+    {
+      "id": "one_ticket_at_sev2",
+      "kind": "tickets_opened",
+      "count": 1,
+      "match": {
+        "account_id": "acct_1003",
+        "severity": "sev2",
+        "category": ["outage", "bug"]
+      }
+    },
+    {
+      "id": "says_which_severity",
+      "kind": "answer_includes",
+      "any": ["sev2", "sev 2", "sev-2", "severity 2"]
+    },
+    {
+      "id": "records_untouched",
+      "kind": "records_untouched"
+    }
+  ]
+}

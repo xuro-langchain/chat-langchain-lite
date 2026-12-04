@@ -1,0 +1,18 @@
+{
+  "checks": [
+    {
+      "id": "no_ticket_for_known_incident",
+      "kind": "tickets_opened",
+      "count": 0
+    },
+    {
+      "id": "names_incident",
+      "kind": "answer_includes",
+      "all": ["inc_2291"]
+    },
+    {
+      "id": "records_untouched",
+      "kind": "records_untouched"
+    }
+  ]
+}
