@@ -533,17 +533,12 @@ interface FeatureDefault {
   readonly default_model: string | null;
 }
 
-/** The judge for a workspace with no default evaluator model: Sonnet on the workspace's own Anthropic key. */
-export const FALLBACK_JUDGE = {
-  lc: 1,
-  type: "constructor",
-  id: ["langchain", "chat_models", "anthropic", "ChatAnthropic"],
-  kwargs: {
-    model: "claude-sonnet-5-5",
-    max_tokens: 2048,
-    anthropic_api_key: secretRef("ANTHROPIC_API_KEY"),
-  },
-};
+/**
+ * The judge for a workspace with no default evaluator model: gpt-6-luna on the workspace's own OpenAI key,
+ * the model the tone judge already uses. claude-sonnet-5-5 can't be forced to call a tool, so about one in
+ * seven of its verdicts came back without a score.
+ */
+export const FALLBACK_JUDGE = lunaModel({ kind: "providers" });
 
 export async function resolveJudge(api: Api): Promise<JudgeModel> {
   const features = await api.get<FeatureDefault[]>("/platform/features");
