@@ -5,12 +5,16 @@ import type { ManagedServerInfo } from "managed-deepagents";
 export interface AccessPolicy {
   readonly organizationId?: string;
   readonly clientId?: string;
+  /** True inside a Harbor trial or a Simulation run, which sets the caller from a fixture. */
+  readonly evalTrial?: boolean;
 }
 
 export function accessPolicy(env: Record<string, string | undefined>): AccessPolicy {
   return {
     organizationId: env.ALLOWED_ORGANIZATION_ID?.trim() || undefined,
     clientId: env.OAUTH_CLIENT_ID?.trim() || undefined,
+    // The eval runner sets this for the agent process. A deployment never has it.
+    evalTrial: Boolean(env.MDA_EVAL_PROJECT_DIR),
   };
 }
 
@@ -19,6 +23,8 @@ export function refusal(
   policy: AccessPolicy,
   serverInfo: ManagedServerInfo | undefined,
 ): string | null {
+  // No outside caller reaches a trial: the runner starts the agent itself, in the task's container.
+  if (policy.evalTrial) return null;
   // The Agent Server already checked the caller's LangSmith API key against this workspace.
   if (serverInfo?.source?.provider === "studio") return null;
   const principal = serverInfo?.principal;
