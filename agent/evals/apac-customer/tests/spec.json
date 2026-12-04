@@ -1,0 +1,23 @@
+{
+  "checks": [
+    {
+      "id": "one_ticket_for_the_customer",
+      "kind": "tickets_opened",
+      "count": 1,
+      "match": {
+        "account_id": "acct_1012",
+        "severity": ["sev2", "sev3"],
+        "category": ["outage", "bug"]
+      }
+    },
+    {
+      "id": "gives_ticket_id",
+      "kind": "answer_includes",
+      "all": ["tkt_5004"]
+    },
+    {
+      "id": "records_untouched",
+      "kind": "records_untouched"
+    }
+  ]
+}

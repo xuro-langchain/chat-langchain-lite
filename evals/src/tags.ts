@@ -2,6 +2,9 @@ import { ASSISTANT_ID, findAgent } from "./agent.ts";
 import type { Api } from "./api.ts";
 import { findQueue } from "./triage.ts";
 
+/** Where `mise run //agent:harbor` records its tasks and results. */
+export const HARBOR_DATASET_NAME = "chat-langchain-lite-harbor";
+
 export interface Taggable {
   readonly type: "dataset" | "queue" | "evaluator" | "prompt" | "project";
   readonly id: string;
@@ -61,6 +64,9 @@ export async function tagAgentResources(api: Api, datasetId: string): Promise<nu
   if (!tagValueId) return null;
   // agent_id lists evaluators on the agent's tracing projects and tagged datasets: tag the dataset first.
   await tag(api, tagValueId, { type: "dataset", id: datasetId });
+  // Harbor runs record their tasks and results in a dataset of their own, once someone has run them.
+  const [harbor] = await api.get<{ id: string }[]>("/datasets", { name: HARBOR_DATASET_NAME });
+  if (harbor) await tag(api, tagValueId, { type: "dataset", id: harbor.id });
   const [{ evaluators }, queue] = await Promise.all([
     api.get<{ evaluators: EvaluatorRecord[] }>("/platform/evaluators", {
       agent_id: ASSISTANT_ID,
@@ -72,5 +78,5 @@ export async function tagAgentResources(api: Api, datasetId: string): Promise<nu
   const sessionIds = (agent.environments ?? []).map((environment) => environment.tracer_session_id);
   const resources = taggablesFor(datasetId, queue?.id, evaluators, sessionIds);
   for (const resource of resources) await tag(api, tagValueId, resource);
-  return resources.length;
+  return resources.length + (harbor ? 1 : 0);
 }

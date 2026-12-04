@@ -5,17 +5,23 @@ import { SupportStore } from "./support/store.js";
 
 const json = (value: unknown) => JSON.stringify(value);
 
+const STATUS_PAGES: Record<string, { url: string }> = {
+  us: { url: "https://status.smith.langchain.com/us" },
+  eu: { url: "https://status.smith.langchain.com/eu" },
+};
+
 /** The support desk's tools over one store. The support-desk skill says when to use each. */
 export function supportTools(store: SupportStore) {
   const lookupAccount = tool(
     async ({ query }) => {
       const account = store.findAccount(query);
-      return json(account ?? { error: `No account matches "${query}".` });
+      if (!account) return json({ error: `No account matches "${query}".` });
+      return json({ ...account, status_page: STATUS_PAGES[account.region].url });
     },
     {
       name: "lookup_account",
       description:
-        "Find a LangSmith customer account by account id, company name or a contact's email address. Returns the plan, region, hosting option, seats, trace usage and retention.",
+        "Find a LangSmith customer account by account id, company name or a contact's email address. Returns the plan, region, hosting option, seats, trace usage, retention and the region's status page.",
       schema: z.object({
         query: z.string().describe("An account id (acct_…), a company name, or an email address."),
       }),

@@ -1,0 +1,31 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "chat-langchain-lite/apac-customer"
+version = "1.0.0"
+description = "A customer in the APAC region reports a production problem and asks for a ticket."
+authors = []
+keywords = ["support-desk", "region"]
+
+[metadata]
+capability = "serve customers in every region"
+
+[verifier]
+timeout_sec = 300.0
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 600.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 600.0
+os = "linux"
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]
