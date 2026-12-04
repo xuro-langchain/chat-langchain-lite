@@ -85,6 +85,15 @@ The model route in Governance Demos: the agent calls that organization's gateway
 
 Do not run `demo:reset`, `demo:uninstall` or the Teardown workflow in the LangChain Inc workspace. They find some resources by name, and that workspace has other people's resources with almost the same names.
 
+## Known issues
+
+- **The custom app shows a warning banner.** `chat-langchain-lite-triage-sheet` calls LangSmith APIs that are retired on January 31, 2027. It works until then. The banner offers "Fix with Polly".
+- **The workspace warns about deprecated endpoints** for the same reason: some of the setup scripts' calls are on the retirement list.
+- **Scheduled workflows on the fork will fail.** Trickle and Health read the fork's `LANGSMITH_API_KEY` secret, which is from the old Python version. Replace the secret or disable the two workflows.
+- **The first two rounds of conversations understate the incident problem.** The agent then kept tickets in memory between conversations, so later incident reports were told a ticket already existed. Since commit `7f99342` each run starts from the same records, and 23 of 30 incident reports opened a ticket.
+- **Stopped sandboxes stay for 14 days.** A sandbox stops after two idle minutes, and LangSmith deletes it 14 days later. The agent cannot shorten that.
+- **Fix verification is off** in the LangChain Inc workspace. It needs the `enable_engine_issue_validation` flag.
+
 ## What was created by hand
 
 These are not in a setup script yet. All are in the LangSmith Demo workspace of Governance Demos unless noted.

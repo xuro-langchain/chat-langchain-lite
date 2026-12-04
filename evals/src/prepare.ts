@@ -169,7 +169,7 @@ async function main() {
     const judge = await resolveJudge(api);
     const keys = await resolveModelKeys(api);
     log(
-      `judges use ${judge.id ? "the workspace's default evaluator model" : "their own Sonnet configuration"}; tone evaluators use ${keys.kind === "gateway" ? "the Gateway" : "the workspace's provider keys"}`,
+      `judges use ${judge.id ? "the workspace's default evaluator model" : "their own gpt-6-luna configuration"}; tone evaluators use ${keys.kind === "gateway" ? "the Gateway" : "the workspace's provider keys"}`,
     );
     const code = await readFile(new URL("evaluators/cites-retrieved-docs.js", root), "utf8");
     const datasetTarget: RuleTarget = { kind: "dataset", datasetId: dataset.id };
