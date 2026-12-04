@@ -7,7 +7,7 @@ const policy = accessPolicy({ ALLOWED_ORGANIZATION_ID: "org-1", OAUTH_CLIENT_ID:
 
 const oauthCaller = (claims: Record<string, unknown>) =>
   ({
-    principal: { id: "u", kind: "person", claims },
+    principal: { id: "u", kind: "person", claims: { sub: "u", ...claims } },
     source: { provider: "http" },
   }) as unknown as ManagedServerInfo;
 
@@ -40,10 +40,18 @@ describe("refusal", () => {
     expect(refusal(policy, studio)).toBeNull();
   });
 
-  it("admits the driver of a Simulation trial, and only there", () => {
+  it("admits any caller inside a Simulation trial, and only there", () => {
     const trial = accessPolicy({ CLC_LITE_SIMULATION: "1" });
     expect(refusal(trial, oauthCaller({}))).toBeNull();
     expect(refusal(accessPolicy({}), oauthCaller({}))).not.toBeNull();
+  });
+
+  it("admits a person who came without a token, such as an API-key caller", () => {
+    const keyCaller = {
+      principal: { id: "langsmith:user:u", kind: "person", claims: {} },
+      source: { provider: "http" },
+    } as unknown as ManagedServerInfo;
+    expect(refusal(policy, keyCaller)).toBeNull();
   });
 });
 
