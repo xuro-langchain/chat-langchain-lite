@@ -1,0 +1,6 @@
+# LangSmith Simulations merge this over the compose project they generate for the agent.
+# The flag reaches only the agent's server inside a trial; access.ts admits the trial's caller on it.
+services:
+  agent:
+    environment:
+      CLC_LITE_SIMULATION: "1"

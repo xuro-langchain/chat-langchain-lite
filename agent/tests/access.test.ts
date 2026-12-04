@@ -40,8 +40,8 @@ describe("refusal", () => {
     expect(refusal(policy, studio)).toBeNull();
   });
 
-  it("admits the fixture callers of Harbor trials and Simulation runs, and only there", () => {
-    const trial = accessPolicy({ MDA_EVAL_PROJECT_DIR: "/app" });
+  it("admits the driver of a Simulation trial, and only there", () => {
+    const trial = accessPolicy({ CLC_LITE_SIMULATION: "1" });
     expect(refusal(trial, oauthCaller({}))).toBeNull();
     expect(refusal(accessPolicy({}), oauthCaller({}))).not.toBeNull();
   });
