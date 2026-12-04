@@ -89,7 +89,7 @@ Do not run `demo:reset`, `demo:uninstall` or the Teardown workflow in the LangCh
 
 - **The custom app shows a warning banner.** `chat-langchain-lite-triage-sheet` calls LangSmith APIs that are retired on January 31, 2027. It works until then. The banner offers "Fix with Polly".
 - **The workspace warns about deprecated endpoints** for the same reason: some of the setup scripts' calls are on the retirement list.
-- **Scheduled workflows on the fork will fail.** Trickle and Health read the fork's `LANGSMITH_API_KEY` secret, which is from the old Python version. Replace the secret or disable the two workflows.
+- **Trickle runs from the fork every four hours.** The fork's `LANGSMITH_API_KEY` secret works in this workspace, and the run on December 4 sent seven conversations. Health runs daily and will open a `demo-health` issue, because it expects fix verification. Both only keep the demo's data recent. Neither is shown in the demo.
 - **The first two rounds of conversations understate the incident problem.** The agent then kept tickets in memory between conversations, so later incident reports were told a ticket already existed. Since commit `7f99342` each run starts from the same records, and 23 of 30 incident reports opened a ticket.
 - **Stopped sandboxes stay for 14 days.** A sandbox stops after two idle minutes, and LangSmith deletes it 14 days later. The agent cannot shorten that.
 - **Fix verification is off** in the LangChain Inc workspace. It needs the `enable_engine_issue_validation` flag.
