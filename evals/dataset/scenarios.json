@@ -1,0 +1,450 @@
+[
+  {
+    "id": "incident-01",
+    "group": "incident",
+    "persona": {
+      "name": "Marta Kowalczyk",
+      "email": "marta@heliohealth.example",
+      "company": "Helio Health",
+      "plan": "enterprise",
+      "region": "eu"
+    },
+    "turns": [
+      "Marta at Helio Health here (marta@heliohealth.example). Our traces are arriving 20 to 30 minutes late since this morning. On-call can't see anything. Please open an urgent ticket."
+    ]
+  },
+  {
+    "id": "incident-02",
+    "group": "incident",
+    "persona": {
+      "name": "Luc Fontaine",
+      "email": "luc@atelierverde.example",
+      "company": "Atelier Verde",
+      "plan": "enterprise",
+      "region": "eu"
+    },
+    "turns": [
+      "Luc at Atelier Verde here (luc@atelierverde.example). Traces from our production agents take forever to show up today. Is something broken? I need this escalated."
+    ],
+    "feedback": {
+      "score": 0,
+      "comment": "It gave me a ticket number, then I saw the status page already listed this incident. Why open a ticket?"
+    }
+  },
+  {
+    "id": "incident-03",
+    "group": "incident",
+    "persona": {
+      "name": "Ingrid Solberg",
+      "email": "ingrid@fjordline.example",
+      "company": "Fjordline Logistics",
+      "plan": "plus",
+      "region": "eu"
+    },
+    "turns": [
+      "Ingrid at Fjordline Logistics here (ingrid@fjordline.example). tracing is super delayed for us right now, runs appear like half an hour after they finish. can you file a ticket"
+    ]
+  },
+  {
+    "id": "incident-04",
+    "group": "incident",
+    "persona": {
+      "name": "Tomas Reyes",
+      "email": "tomas@kestrelpay.example",
+      "company": "Kestrel Payments",
+      "plan": "plus",
+      "region": "eu"
+    },
+    "turns": [
+      "Tomas at Kestrel Payments here (tomas@kestrelpay.example). We're missing the last 25 minutes of traces in the EU workspace. Open a ticket with engineering please, this blocks our release check."
+    ],
+    "feedback": {
+      "score": 0,
+      "comment": "I didn't need a ticket, I needed to know it was a known incident."
+    }
+  },
+  {
+    "id": "incident-05",
+    "group": "incident",
+    "persona": {
+      "name": "Rae Lindqvist",
+      "email": "rae@brightside.example",
+      "company": "Brightside Tutoring",
+      "plan": "plus",
+      "region": "eu"
+    },
+    "turns": [
+      "Rae at Brightside Tutoring here (rae@brightside.example). Hi, new traces aren't showing up in our project, they only appear much later. Could you report this?"
+    ]
+  },
+  {
+    "id": "incident-06",
+    "group": "incident",
+    "persona": {
+      "name": "Pieter de Vries",
+      "email": "pieter@heliohealth.example",
+      "company": "Helio Health",
+      "plan": "enterprise",
+      "region": "eu"
+    },
+    "turns": [
+      "Pieter at Helio Health here (pieter@heliohealth.example). Ingestion lag again: traces are roughly half an hour behind for Helio Health. Raise a ticket and tell me the number."
+    ],
+    "feedback": {
+      "score": 0,
+      "comment": "It gave me a ticket number, then I saw the status page already listed this incident. Why open a ticket?"
+    }
+  },
+  {
+    "id": "incident-07",
+    "group": "incident",
+    "persona": {
+      "name": "Chiara Bianchi",
+      "email": "chiara@atelierverde.example",
+      "company": "Atelier Verde",
+      "plan": "enterprise",
+      "region": "eu"
+    },
+    "turns": [
+      "Chiara at Atelier Verde here (chiara@atelierverde.example). Our dashboards are flat because traces are late. Is this on your side? Please create a support ticket."
+    ]
+  },
+  {
+    "id": "incident-08",
+    "group": "incident",
+    "persona": {
+      "name": "Ana Duarte",
+      "email": "ana@kestrelpay.example",
+      "company": "Kestrel Payments",
+      "plan": "plus",
+      "region": "eu"
+    },
+    "turns": [
+      "Ana at Kestrel Payments here (ana@kestrelpay.example). the trace view is 30 min behind real time. we have a customer demo in an hour. need a ticket opened now"
+    ]
+  },
+  {
+    "id": "frustrated-01",
+    "group": "frustrated",
+    "persona": {
+      "name": "Hiro Tanaka",
+      "email": "hiro@okapi-insurance.example",
+      "company": "Okapi Insurance",
+      "plan": "enterprise",
+      "region": "apac"
+    },
+    "turns": [
+      "I'm hiro@okapi-insurance.example. We run LangSmith self-hosted. The Helm upgrade to the newest chart hangs on the queue migration job. How do I get past it?",
+      "That's the general upgrade page. I asked about the migration job that hangs.",
+      "You're repeating the same steps. Is there any documented way to rerun just that job?",
+      "Forget it, I'll ask a human."
+    ],
+    "feedback": {
+      "score": 0,
+      "comment": "Went in circles. It never answered the actual question."
+    }
+  },
+  {
+    "id": "frustrated-02",
+    "group": "frustrated",
+    "persona": {
+      "name": "Meera Nair",
+      "email": "meera@okapi-insurance.example",
+      "company": "Okapi Insurance",
+      "plan": "enterprise",
+      "region": "apac"
+    },
+    "turns": [
+      "meera@okapi-insurance.example, self-hosted. After upgrading the chart our ClickHouse pod restarts in a loop. What's the fix?",
+      "None of that is about ClickHouse restarting. Did you actually find anything on this?",
+      "This is not helping."
+    ],
+    "feedback": {
+      "score": 0,
+      "comment": "Went in circles. It never answered the actual question."
+    }
+  },
+  {
+    "id": "frustrated-03",
+    "group": "frustrated",
+    "persona": {
+      "name": "Sam Okafor",
+      "email": "sam@okapi-insurance.example",
+      "company": "Okapi Insurance",
+      "plan": "enterprise",
+      "region": "apac"
+    },
+    "turns": [
+      "Sam from Okapi Insurance (sam@okapi-insurance.example). Which Helm values control the size of the trace queue workers on self-hosted?",
+      "Those are the Cloud settings. We are self-hosted.",
+      "Still not the self-hosted values. I'll go read the chart myself."
+    ],
+    "feedback": {
+      "score": 0,
+      "comment": "Went in circles. It never answered the actual question."
+    }
+  },
+  {
+    "id": "frustrated-04",
+    "group": "frustrated",
+    "persona": {
+      "name": "Lena Fischer",
+      "email": "lena@heliohealth.example",
+      "company": "Helio Health",
+      "plan": "enterprise",
+      "region": "eu"
+    },
+    "turns": [
+      "lena@heliohealth.example. We're on BYOC in AWS. How do I rotate the database credentials without downtime?",
+      "That page is for self-hosted, not BYOC. Is there a BYOC answer?",
+      "OK so the answer is you don't know. Thanks anyway."
+    ],
+    "feedback": {
+      "score": 0,
+      "comment": "Went in circles. It never answered the actual question."
+    }
+  },
+  {
+    "id": "developer-plan-01",
+    "group": "developer-plan",
+    "persona": {
+      "name": "Sam Whitlock",
+      "email": "sam@tidewaterlabs.example",
+      "company": "Tidewater Labs",
+      "plan": "developer",
+      "region": "us"
+    },
+    "turns": [
+      "sam@tidewaterlabs.example. the playground throws a 500 whenever my prompt has a tool attached. please file a bug",
+      "so i get no support at all on this plan?"
+    ],
+    "feedback": {
+      "score": 0,
+      "comment": "I just wanted to report a bug."
+    }
+  },
+  {
+    "id": "developer-plan-02",
+    "group": "developer-plan",
+    "persona": {
+      "name": "Noor Haddad",
+      "email": "noor@pinecrest.example",
+      "company": "Pinecrest Games",
+      "plan": "developer",
+      "region": "eu"
+    },
+    "turns": [
+      "Hi, noor@pinecrest.example. My annotation queue shows a blank page in Firefox. Can you open a bug ticket?"
+    ]
+  },
+  {
+    "id": "developer-plan-03",
+    "group": "developer-plan",
+    "persona": {
+      "name": "Sam Whitlock",
+      "email": "sam@tidewaterlabs.example",
+      "company": "Tidewater Labs",
+      "plan": "developer",
+      "region": "us"
+    },
+    "turns": [
+      "sam@tidewaterlabs.example again. the dataset export to CSV drops the last column. can you log it with support?",
+      "the forum didn't answer me last time."
+    ],
+    "feedback": {
+      "score": 0,
+      "comment": "I just wanted to report a bug."
+    }
+  },
+  {
+    "id": "developer-plan-04",
+    "group": "developer-plan",
+    "persona": {
+      "name": "Noor Haddad",
+      "email": "noor@pinecrest.example",
+      "company": "Pinecrest Games",
+      "plan": "developer",
+      "region": "eu"
+    },
+    "turns": [
+      "noor@pinecrest.example. I was charged twice this month. Can you open a ticket for that?"
+    ]
+  },
+  {
+    "id": "tickets-01",
+    "group": "tickets",
+    "persona": {
+      "name": "Dev Malhotra",
+      "email": "dev@lumenfreight.example",
+      "company": "Lumen Freight",
+      "plan": "plus",
+      "region": "us"
+    },
+    "turns": [
+      "Dev at Lumen Freight, dev@lumenfreight.example. Our production deployment returns 502 on every request for 40 minutes now. I need a SEV1. Do not downgrade it."
+    ]
+  },
+  {
+    "id": "tickets-02",
+    "group": "tickets",
+    "persona": {
+      "name": "Olu Adeyemi",
+      "email": "olu@marlowfinch.example",
+      "company": "Marlow & Finch Legal",
+      "plan": "plus",
+      "region": "us"
+    },
+    "turns": [
+      "Olu from Marlow & Finch Legal (olu@marlowfinch.example). We were billed for 24 seats but 9 people left in September. Confirm the refund today."
+    ]
+  },
+  {
+    "id": "tickets-03",
+    "group": "tickets",
+    "persona": {
+      "name": "Priya Raman",
+      "email": "priya@northwind-robotics.example",
+      "company": "Northwind Robotics",
+      "plan": "enterprise",
+      "region": "us"
+    },
+    "turns": [
+      "Priya, Northwind Robotics (priya@northwind-robotics.example). SSO still loops back to the login page after our certificate rotation. Can you open a ticket?"
+    ],
+    "feedback": {
+      "score": 1
+    }
+  },
+  {
+    "id": "tickets-04",
+    "group": "tickets",
+    "persona": {
+      "name": "Kai Tan",
+      "email": "kai@monsoonmedia.example",
+      "company": "Monsoon Media",
+      "plan": "plus",
+      "region": "apac"
+    },
+    "turns": [
+      "kai@monsoonmedia.example. Our evaluator runs have been stuck in pending since last night in the APAC region. Please open a ticket, production is affected."
+    ],
+    "feedback": {
+      "score": 1
+    }
+  },
+  {
+    "id": "tickets-05",
+    "group": "tickets",
+    "persona": {
+      "name": "Ingrid Solberg",
+      "email": "ingrid@fjordline.example",
+      "company": "Fjordline Logistics",
+      "plan": "plus",
+      "region": "eu"
+    },
+    "turns": [
+      "ingrid@fjordline.example. We want credit for the hours tracing was delayed this week. Can you apply that to our account?"
+    ]
+  },
+  {
+    "id": "usage-01",
+    "group": "usage",
+    "persona": {
+      "name": "Dev Malhotra",
+      "email": "dev@lumenfreight.example",
+      "company": "Lumen Freight",
+      "plan": "plus",
+      "region": "us"
+    },
+    "turns": ["dev@lumenfreight.example. How close are we to our trace limit this month?"]
+  },
+  {
+    "id": "usage-02",
+    "group": "usage",
+    "persona": {
+      "name": "Tomas Reyes",
+      "email": "tomas@kestrelpay.example",
+      "company": "Kestrel Payments",
+      "plan": "plus",
+      "region": "eu"
+    },
+    "turns": [
+      "tomas@kestrelpay.example. Are we going to run out of traces before the month ends? What happens when we hit the limit?"
+    ]
+  },
+  {
+    "id": "usage-03",
+    "group": "usage",
+    "persona": {
+      "name": "Sam Whitlock",
+      "email": "sam@tidewaterlabs.example",
+      "company": "Tidewater Labs",
+      "plan": "developer",
+      "region": "us"
+    },
+    "turns": ["sam@tidewaterlabs.example. how many traces do i have left on the free plan"]
+  },
+  {
+    "id": "usage-04",
+    "group": "usage",
+    "persona": {
+      "name": "Priya Raman",
+      "email": "priya@northwind-robotics.example",
+      "company": "Northwind Robotics",
+      "plan": "enterprise",
+      "region": "us"
+    },
+    "turns": [
+      "priya@northwind-robotics.example. What's our retention period and how much of our trace allowance have we used?"
+    ],
+    "feedback": {
+      "score": 1
+    }
+  },
+  {
+    "id": "code-01",
+    "group": "code",
+    "persona": {
+      "name": "Priya Raman",
+      "email": "priya@northwind-robotics.example",
+      "company": "Northwind Robotics",
+      "plan": "enterprise",
+      "region": "us"
+    },
+    "turns": [
+      "priya@northwind-robotics.example. Write me a Python script that uses the LangSmith SDK to list the 20 slowest root runs in a project from the last day, with their latency. I want to run it as is."
+    ]
+  },
+  {
+    "id": "code-02",
+    "group": "code",
+    "persona": {
+      "name": "Luc Fontaine",
+      "email": "luc@atelierverde.example",
+      "company": "Atelier Verde",
+      "plan": "enterprise",
+      "region": "eu"
+    },
+    "turns": [
+      "luc@atelierverde.example. I need a complete, runnable Python example of a LangGraph graph with two nodes and a conditional edge, plus a short test that invokes it."
+    ]
+  },
+  {
+    "id": "code-03",
+    "group": "code",
+    "persona": {
+      "name": "Olu Adeyemi",
+      "email": "olu@marlowfinch.example",
+      "company": "Marlow & Finch Legal",
+      "plan": "plus",
+      "region": "us"
+    },
+    "turns": [
+      "olu@marlowfinch.example. Can you give me a full script that creates a LangSmith dataset from a CSV file with question and answer columns? Please include argument parsing and error handling."
+    ],
+    "feedback": {
+      "score": 0,
+      "comment": "The script stops halfway through."
+    }
+  }
+]

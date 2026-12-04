@@ -12,6 +12,7 @@ export const ASSERTIONS_RULE_NAME = "Assertions (auto-attached)";
 export const TONE_RULE_NAME = "professional_tone";
 const CITES_RULE_NAME = "cites_retrieved_docs";
 const TRAJECTORY_RULE_NAME = "trajectory_accuracy";
+export const SUPPORT_OUTCOME_RULE_NAME = "support_outcome";
 export const PERCEIVED_ERROR_RULE_NAME = "perceived_error";
 
 // The built-in Assertions template (smith-frontend prebuilts/assertions.ts), in mustache form.
@@ -89,6 +90,7 @@ export const DEMO_EVALUATOR_NAMES: readonly string[] = [
   TRAJECTORY_RULE_NAME,
   AMBIGUITY_RULE_NAME,
   PERCEIVED_ERROR_RULE_NAME,
+  SUPPORT_OUTCOME_RULE_NAME,
 ];
 
 // A trace's input holds only the turn's new message; earlier turns live in the thread's checkpoint.
@@ -428,6 +430,18 @@ export function citesRule(datasetId: string, code: string): RuleBody {
   return {
     display_name: CITES_RULE_NAME,
     dataset_id: datasetId,
+    sampling_rate: 1,
+    is_enabled: true,
+    code_evaluators: [{ code, language: "javascript" }],
+  };
+}
+
+/** Online only: whether a support conversation opened a ticket, and whether it checked the status page first. */
+export function supportOutcomeRule(sessionId: string, code: string): RuleBody {
+  return {
+    display_name: SUPPORT_OUTCOME_RULE_NAME,
+    session_id: sessionId,
+    filter: ONLINE_FILTER,
     sampling_rate: 1,
     is_enabled: true,
     code_evaluators: [{ code, language: "javascript" }],

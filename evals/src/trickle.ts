@@ -5,6 +5,7 @@ import { AGENT_OUTPUT_LIMIT, agentApi, ask, findDeployment, type AskResult } fro
 import { createApi } from "./api.ts";
 import { readConfig } from "./config.ts";
 import { mapPool } from "./pool.ts";
+import { pickScenarios, sendScenarios, type Scenario } from "./scenarios.ts";
 import { planConversations, planFeedback, sendFeedback, summarize } from "./traffic.ts";
 
 const log = (line: string) => console.log(`[trickle] ${line}`);
@@ -17,7 +18,12 @@ async function readJson<T>(path: string): Promise<T> {
 
 /** A few conversations with production, so there are always recent traces, feedback and Engine evidence. */
 async function main() {
-  const { values } = parseArgs({ options: { count: { type: "string", default: "4" } } });
+  const { values } = parseArgs({
+    options: {
+      count: { type: "string", default: "4" },
+      scenarios: { type: "string", default: "3" },
+    },
+  });
   const config = readConfig(process.env);
   const client = (baseUrl: string) =>
     createApi({ baseUrl, apiKey: config.apiKey, workspaceId: config.workspaceId });
@@ -53,7 +59,18 @@ async function main() {
   log(
     `${JSON.stringify(summary)}, ${conversations.filter((entry) => entry.followUp).length} with a follow-up`,
   );
-  if (results.length === 0) throw new Error("every conversation failed");
+  // Support desk conversations too, always with one report of the open incident.
+  const scenarios = pickScenarios(
+    await readJson<Scenario[]>("dataset/scenarios.json"),
+    { count: Number(values.scenarios), always: ["incident"] },
+    Math.random,
+  );
+  const support = await sendScenarios(production, api, scenarios, {
+    concurrency: 2,
+    source: metadata.source,
+  });
+  log(`support desk: ${JSON.stringify(support)}`);
+  if (results.length === 0 && support.sent === 0) throw new Error("every conversation failed");
 }
 
 main().catch((error: unknown) => {

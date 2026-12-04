@@ -95,6 +95,54 @@
       "monthly_trace_limit": 2000000,
       "traces_used": 640000,
       "retention_days": 14
+    },
+    {
+      "id": "acct_1009",
+      "company": "Fjordline Logistics",
+      "domain": "fjordline.example",
+      "plan": "plus",
+      "region": "eu",
+      "hosting": "cloud",
+      "seats": 18,
+      "monthly_trace_limit": 1000000,
+      "traces_used": 402000,
+      "retention_days": 14
+    },
+    {
+      "id": "acct_1010",
+      "company": "Atelier Verde",
+      "domain": "atelierverde.example",
+      "plan": "enterprise",
+      "region": "eu",
+      "hosting": "cloud",
+      "seats": 60,
+      "monthly_trace_limit": 15000000,
+      "traces_used": 6100000,
+      "retention_days": 400
+    },
+    {
+      "id": "acct_1011",
+      "company": "Kestrel Payments",
+      "domain": "kestrelpay.example",
+      "plan": "plus",
+      "region": "eu",
+      "hosting": "cloud",
+      "seats": 30,
+      "monthly_trace_limit": 2000000,
+      "traces_used": 1870000,
+      "retention_days": 14
+    },
+    {
+      "id": "acct_1012",
+      "company": "Monsoon Media",
+      "domain": "monsoonmedia.example",
+      "plan": "plus",
+      "region": "apac",
+      "hosting": "cloud",
+      "seats": 9,
+      "monthly_trace_limit": 500000,
+      "traces_used": 77000,
+      "retention_days": 14
     }
   ],
   "incidents": [

@@ -27,6 +27,7 @@ import {
   sharedRule,
   sharedThreadRule,
   sharedTrajectoryRule,
+  supportOutcomeRule,
   toneLlmRule,
   toneRule,
   trajectoryRule,
@@ -43,11 +44,20 @@ import {
   waitForScores,
 } from "./experiments.ts";
 import { tagAgentResources } from "./tags.ts";
+import { sendScenarios, type Scenario } from "./scenarios.ts";
 import { sendTraffic, type TrafficSummary } from "./traffic.ts";
 import { ensureTriage } from "./triage.ts";
 
 // Seeding always runs: every other step needs the dataset id, and it changes nothing when current.
-const STEPS = ["readiness", "evaluators", "triage", "app", "traffic", "experiments"] as const;
+const STEPS = [
+  "readiness",
+  "evaluators",
+  "triage",
+  "app",
+  "traffic",
+  "scenarios",
+  "experiments",
+] as const;
 type Step = (typeof STEPS)[number];
 
 const root = new URL("../", import.meta.url);
@@ -212,6 +222,20 @@ async function main() {
       ambiguityRule(production.tracerSessionId, judge),
     );
     results.push(ambiguity);
+    const supportCode = await readFile(new URL("evaluators/support-outcome.js", root), "utf8");
+    const supportOutcome = await ensureRule(
+      api,
+      { kind: "session", sessionId: production.tracerSessionId },
+      supportOutcomeRule(production.tracerSessionId, supportCode),
+    );
+    const developmentTarget: RuleTarget = {
+      kind: "session",
+      sessionId: development.tracerSessionId,
+    };
+    results.push(
+      supportOutcome,
+      await ensureRule(api, developmentTarget, sharedRule(developmentTarget, supportOutcome)),
+    );
     for (const result of results) log(`evaluator ${result.name}: ${result.status}`);
     manifest.evaluators = results;
 
@@ -262,6 +286,17 @@ async function main() {
     });
     log(`traffic: ${JSON.stringify(summary)}`);
     manifest.traffic = summary;
+  }
+
+  if (steps.has("scenarios")) {
+    // The support desk conversations that plant the demo's patterns, the incident reports among them.
+    const scenarios = await readJson<Scenario[]>("dataset/scenarios.json");
+    const summary = await sendScenarios(agentApi(config, production), api, scenarios, {
+      concurrency,
+      source: "demo-prepare-scenarios",
+    });
+    log(`scenarios: ${JSON.stringify(summary)}`);
+    manifest.scenarios = summary;
   }
 
   if (steps.has("experiments")) {
@@ -318,6 +353,7 @@ async function main() {
 
   const problems = preparationProblems({
     traffic: manifest.traffic as TrafficSummary | undefined,
+    scenarios: manifest.scenarios as { sent: number; failed: number } | undefined,
     experiments: manifest.experiments as ExperimentResult[] | undefined,
     completion: manifest.completion as Record<string, Completion> | undefined,
   });

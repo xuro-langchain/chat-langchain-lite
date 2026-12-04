@@ -190,12 +190,15 @@ export async function runExperiment(options: {
 /** Why prepare left the demo unready: no traffic got through, a run failed, or scores never finished. */
 export function preparationProblems(result: {
   readonly traffic?: { readonly sent: number; readonly failed: number };
+  readonly scenarios?: { readonly sent: number; readonly failed: number };
   readonly experiments?: readonly ExperimentResult[];
   readonly completion?: Readonly<Record<string, Completion>>;
 }): string[] {
   const problems: string[] = [];
   if (result.traffic && result.traffic.sent === 0 && result.traffic.failed > 0)
     problems.push(`traffic: all ${result.traffic.failed} requests failed`);
+  if (result.scenarios && result.scenarios.sent === 0 && result.scenarios.failed > 0)
+    problems.push(`scenarios: all ${result.scenarios.failed} conversations failed`);
   for (const experiment of result.experiments ?? [])
     if (experiment.failedRuns > 0)
       problems.push(`${experiment.role}: ${experiment.failedRuns} runs failed`);

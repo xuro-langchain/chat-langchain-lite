@@ -360,9 +360,10 @@ export async function discoverInventory(api: Api, hostApi: Api): Promise<Invento
     if (llm?.corrections_dataset_id) foreignDatasets.add(llm.corrections_dataset_id);
     if (llm?.annotation_queue_id) foreignQueues.add(llm.annotation_queue_id);
   };
-  const citesCode = await readFile(
-    new URL("../evaluators/cites-retrieved-docs.js", import.meta.url),
-    "utf8",
+  const demoCode = await Promise.all(
+    ["cites-retrieved-docs.js", "support-outcome.js"].map((file) =>
+      readFile(new URL(`../evaluators/${file}`, import.meta.url), "utf8"),
+    ),
   );
   for (const id of evaluatorIds) {
     // System Alignment evaluators come back 404: they're hidden from the public API.
@@ -373,7 +374,9 @@ export async function discoverInventory(api: Api, hostApi: Api): Promise<Invento
     const handle = record.llm_evaluator?.prompt_repo_handle;
     const ours =
       DEMO_EVALUATOR_NAMES.includes(record.name) &&
-      (handle ? isDemoEvaluatorPrompt(handle) : record.code_evaluator?.code === citesCode);
+      (handle
+        ? isDemoEvaluatorPrompt(handle)
+        : demoCode.includes(record.code_evaluator?.code ?? ""));
     if (ours) evaluatorRecords.push(record);
     else keepWhatItUses(record);
   }
