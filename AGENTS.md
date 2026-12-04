@@ -10,7 +10,7 @@ Chat LangChain Lite is a LangSmith demo app: a TypeScript Managed Deep Agent (`a
 
 ## Rules that look removable but aren't
 
-- **No `vitest` in `agent/package.json`.** The agent's tests use the copy in the root `package.json`. With vitest listed in `agent/`, `npm install --package-lock-only` crashes on npm 10 and early npm 11 ("Cannot read properties of null (reading 'edgesOut')"), and the Simulations builder uses that command.
+- **No `vitest` in `agent/package.json`.** The agent's tests run with the copy in `evals/`, and the repository root has no `package.json`, so nothing above `agent/` lists it either. With vitest listed in `agent/`, `npm install --package-lock-only` crashes on npm 10 and early npm 11 ("Cannot read properties of null (reading 'edgesOut')"), and the Simulations builder uses that command.
 - **No lockfile in `agent/`** and no `workspace:` or `catalog:` versions in `agent/package.json`. `mda` copies `agent/` into its build; a lockfile makes LangSmith's builder use pnpm and fail. `scripts/check-agent-manifest.mjs` enforces this.
 - **`triage-sheet/package.json` aliases `vite` to `@voidzero-dev/vite-plus-core`.** Without it, the app's `vitest` resolves to a different copy than `vite-plus/test` re-exports, and jest-dom's matchers lose their types (`tests/matchers.d.ts`).
 - **Pin every runtime package `mda` injects** in `agent/package.json` (see `crates/mda/src/dependencies.rs` in the MDA SDK). Unpinned, they float on each deploy.
