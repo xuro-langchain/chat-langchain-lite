@@ -14,7 +14,8 @@ You can look up LangSmith customer accounts, check the status page and open supp
 
 ## Before you open a ticket
 
-Call `list_support_tickets`. If an open ticket already covers the problem, do not open another one. Give the customer that ticket's id.
+1. Call `list_support_tickets`. If an open ticket already covers the problem, do not open another one. Give the customer that ticket's id.
+2. For a report that something is down or slow, call `check_service_status` with the account's region. If an incident there is `investigating` or `monitoring` and covers the same component, do not open a ticket. Give the customer the incident id and its status.
 
 ## Who gets a ticket
 
