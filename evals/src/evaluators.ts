@@ -287,7 +287,8 @@ export const PERCEIVED_ERROR_SCHEMA = {
 };
 
 export interface JudgeModel {
-  readonly id: string;
+  /** The workspace model configuration the judge came from. Absent for the fallback judge. */
+  readonly id?: string;
   readonly model: Record<string, unknown>;
 }
 
@@ -331,7 +332,29 @@ export function assertionsRule(datasetId: string, judge: JudgeModel): RuleBody {
   };
 }
 
-export function toneRule(datasetId: string, gatewaySecret = "LC_GATEWAY_KEY"): RuleBody {
+/**
+ * Where the tone evaluators get a model key. A workspace with the Gateway key as a secret calls the
+ * Gateway; one without it calls the providers with the keys the workspace already has.
+ */
+export type ModelKeys =
+  | { readonly kind: "gateway"; readonly secret: string }
+  | { readonly kind: "providers" };
+
+export const GATEWAY_KEYS = {
+  kind: "gateway",
+  secret: "LC_GATEWAY_KEY",
+} as const satisfies ModelKeys;
+
+const secretRef = (name: string) => ({ lc: 1, type: "secret", id: [name] });
+
+export async function resolveModelKeys(api: Api): Promise<ModelKeys> {
+  const secrets = await api.get<{ key: string }[]>("/workspaces/current/secrets");
+  return secrets.some((secret) => secret.key === GATEWAY_KEYS.secret)
+    ? GATEWAY_KEYS
+    : { kind: "providers" };
+}
+
+export function toneRule(datasetId: string, keys: ModelKeys = GATEWAY_KEYS): RuleBody {
   return {
     display_name: TONE_RULE_NAME,
     dataset_id: datasetId,
@@ -346,9 +369,13 @@ export function toneRule(datasetId: string, gatewaySecret = "LC_GATEWAY_KEY"): R
             id: ["langsmith", "playground", "TypeSafe"],
             kwargs: {
               model: "jev-latest",
-              base_url: "https://gateway.smith.langchain.com/typesafe",
               // A plain string here is sent as the literal key and fails with a 401.
-              typesafe_api_key: { lc: 1, type: "secret", id: [gatewaySecret] },
+              ...(keys.kind === "gateway"
+                ? {
+                    base_url: "https://gateway.smith.langchain.com/typesafe",
+                    typesafe_api_key: secretRef(keys.secret),
+                  }
+                : { typesafe_api_key: secretRef("TYPESAFE_API_KEY") }),
               questions: { professional_tone: { type: "noul", instructions: TONE_QUESTION } },
             },
           },
@@ -361,23 +388,27 @@ export function toneRule(datasetId: string, gatewaySecret = "LC_GATEWAY_KEY"): R
   };
 }
 
-// The Gateway's gpt-6-luna, serialized the way LangSmith's own model configs are.
-function lunaModel(gatewaySecret = "LC_GATEWAY_KEY") {
+// gpt-6-luna, serialized the way LangSmith's own model configs are.
+function lunaModel(keys: ModelKeys) {
   return {
     lc: 1,
     type: "constructor",
     id: ["langchain", "chat_models", "openai", "ChatOpenAI"],
     kwargs: {
       model: "gpt-6-luna",
-      openai_api_base: "https://gateway.smith.langchain.com/openai/v1",
-      openai_api_key: { lc: 1, type: "secret", id: [gatewaySecret] },
+      ...(keys.kind === "gateway"
+        ? {
+            openai_api_base: "https://gateway.smith.langchain.com/openai/v1",
+            openai_api_key: secretRef(keys.secret),
+          }
+        : { openai_api_key: secretRef("OPENAI_API_KEY") }),
       use_responses_api: true,
     },
   };
 }
 
 /** An LLM twin of the Jev tone check, because Jev decision models can't use the alignment flow. */
-export function toneLlmRule(datasetId: string, gatewaySecret = "LC_GATEWAY_KEY"): RuleBody {
+export function toneLlmRule(datasetId: string, keys: ModelKeys = GATEWAY_KEYS): RuleBody {
   return {
     display_name: TONE_LLM_RULE_NAME,
     dataset_id: datasetId,
@@ -389,7 +420,7 @@ export function toneLlmRule(datasetId: string, gatewaySecret = "LC_GATEWAY_KEY")
     evaluators: [
       {
         structured: {
-          model: lunaModel(gatewaySecret),
+          model: lunaModel(keys),
           prompt: [["human", TONE_LLM_PROMPT]],
           schema: TONE_LLM_SCHEMA,
           template_format: "mustache",
@@ -502,11 +533,23 @@ interface FeatureDefault {
   readonly default_model: string | null;
 }
 
+/** The judge for a workspace with no default evaluator model: Sonnet on the workspace's own Anthropic key. */
+export const FALLBACK_JUDGE = {
+  lc: 1,
+  type: "constructor",
+  id: ["langchain", "chat_models", "anthropic", "ChatAnthropic"],
+  kwargs: {
+    model: "claude-sonnet-5-5",
+    max_tokens: 2048,
+    anthropic_api_key: secretRef("ANTHROPIC_API_KEY"),
+  },
+};
+
 export async function resolveJudge(api: Api): Promise<JudgeModel> {
   const features = await api.get<FeatureDefault[]>("/platform/features");
   const id = features.find((entry) => entry.feature === "evaluators")?.default_model;
-  if (!id)
-    throw new Error("The workspace has no default evaluator model. Set one in LangSmith settings.");
+  // A shared workspace may have no default, and setting one would change it for everyone.
+  if (!id) return { model: FALLBACK_JUDGE };
   const config = await api.get<{ id: string; settings: Record<string, unknown> }>(
     `/playground-settings/${id}`,
   );

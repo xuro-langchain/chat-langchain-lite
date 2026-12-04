@@ -24,6 +24,7 @@ import {
   ensureRule,
   perceivedErrorRule,
   resolveJudge,
+  resolveModelKeys,
   sharedRule,
   sharedThreadRule,
   sharedTrajectoryRule,
@@ -166,10 +167,14 @@ async function main() {
 
   if (steps.has("evaluators")) {
     const judge = await resolveJudge(api);
+    const keys = await resolveModelKeys(api);
+    log(
+      `judges use ${judge.id ? "the workspace's default evaluator model" : "their own Sonnet configuration"}; tone evaluators use ${keys.kind === "gateway" ? "the Gateway" : "the workspace's provider keys"}`,
+    );
     const code = await readFile(new URL("evaluators/cites-retrieved-docs.js", root), "utf8");
     const datasetTarget: RuleTarget = { kind: "dataset", datasetId: dataset.id };
-    const tone = await ensureRule(api, datasetTarget, toneRule(dataset.id));
-    const toneLlm = await ensureRule(api, datasetTarget, toneLlmRule(dataset.id));
+    const tone = await ensureRule(api, datasetTarget, toneRule(dataset.id, keys));
+    const toneLlm = await ensureRule(api, datasetTarget, toneLlmRule(dataset.id, keys));
     const cites = await ensureRule(api, datasetTarget, citesRule(dataset.id, code));
     const results: EnsureResult[] = [
       await ensureRule(api, datasetTarget, assertionsRule(dataset.id, judge)),
