@@ -40,7 +40,7 @@ Studio does not take a second message while a run is going, so double texting is
 
 1. Open **Tracing** and one long trace, to show what reading traces by hand is like.
 2. Open **Engine**. The first scan found the cutoff, the incident tickets ("Support desk opens sev2 tickets for EU trace delays already covered by incident inc_2291") and the tone.
-3. Open an issue, its traces, and its fix pull request on GitHub. Fix verification is off in this workspace, so there is no "fix worked" verdict.
+3. Open an issue and its traces. For the incident tickets, Engine proposes an edit to the skill in Context Hub and offers **Open PR**. Do not click **Apply**: it changes production's copy of the skill and fixes the planted problem for good. Fix verification is off in this workspace, so there is no "fix worked" verdict.
 4. Goals: two are active, "Answers cite the docs they're based on" and "Lower cost per conversation". Create a third one live in the goal chat. Suggested wording: `Fewer support tickets that didn't need to be opened`. The metric `opened_ticket` is already on the traces, so the chart fills at once.
 
 Say this about goals: a goal and a metric focus Engine's recommendations, and the chart shows whether a fix moved the metric. Engine does not tune its own configuration.

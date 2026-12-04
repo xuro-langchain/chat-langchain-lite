@@ -272,9 +272,10 @@ describe("model keys and the judge in a shared workspace", () => {
     expect(fallback).toEqual({ model: FALLBACK_JUDGE });
     expect(api.calls.map((call) => call.method)).toEqual(["GET"]);
     const rule = assertionsRule("ds-1", fallback) as any;
-    expect(rule.evaluators[0].structured.model.kwargs.anthropic_api_key).toEqual(
-      secret("ANTHROPIC_API_KEY"),
-    );
+    expect(rule.evaluators[0].structured.model.kwargs).toMatchObject({
+      model: "gpt-6-luna",
+      openai_api_key: secret("OPENAI_API_KEY"),
+    });
     expect(JSON.parse(JSON.stringify(rule)).evaluators[0].structured).not.toHaveProperty(
       "playground_settings_id",
     );
