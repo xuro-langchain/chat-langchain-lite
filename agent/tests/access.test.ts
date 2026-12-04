@@ -39,6 +39,12 @@ describe("refusal", () => {
     } as unknown as ManagedServerInfo;
     expect(refusal(policy, studio)).toBeNull();
   });
+
+  it("admits the fixture callers of Harbor trials and Simulation runs, and only there", () => {
+    const trial = accessPolicy({ MDA_EVAL_PROJECT_DIR: "/app" });
+    expect(refusal(trial, oauthCaller({}))).toBeNull();
+    expect(refusal(accessPolicy({}), oauthCaller({}))).not.toBeNull();
+  });
 });
 
 describe("accessMiddleware", () => {
