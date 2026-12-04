@@ -30,6 +30,9 @@ export function refusal(
   const principal = serverInfo?.principal;
   // Local `mda dev` callers. Hosted, every outside caller is a person or came through Studio.
   if (principal?.kind !== "person") return null;
+  // Every token carries `sub`. A person without it used a credential the server already checked:
+  // a LangSmith API key of this workspace, or the server's own key, as a Simulation's driver does.
+  if (principal.claims.sub === undefined) return null;
   // LangSmith issues these tokens to any user of any OAuth app, so both checks are required.
   if (!policy.clientId || principal.claims.client_id !== policy.clientId)
     return "Sign in through the Chat LangChain Lite app to use this agent.";
