@@ -22,5 +22,5 @@ description = "Run the Harbor tasks in evals/ against the agent, each in its own
 run = [
   "node ../scripts/sync-harbor-tasks.mjs",
   "node_modules/.bin/mda evals init",
-  "PYTHONPATH=.mda/evals/harbor-adapter uv run --env-file .env --python 3.12 --with 'harbor[langsmith]==0.21.0' harbor run --config evals/harbor-job.json --yes --plugin mda_harbor.job_plugin:MDAJobPlugin --plugin mda_harbor.langsmith_plugin:LangSmithPlugin",
+  "HARBOR_LANGSMITH_DATASET=chat-langchain-lite-harbor HARBOR_LANGSMITH_EXPERIMENT=\"harbor-$(git rev-parse --abbrev-ref HEAD | tr / -)-$(git rev-parse --short HEAD)\" PYTHONPATH=.mda/evals/harbor-adapter uv run --env-file .env --python 3.12 --with 'harbor[langsmith]==0.21.0' harbor run --config evals/harbor-job.json -p evals --yes --plugin mda_harbor.job_plugin:MDAJobPlugin --plugin mda_harbor.langsmith_plugin:LangSmithPlugin",
 ]

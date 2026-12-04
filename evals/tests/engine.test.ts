@@ -91,6 +91,40 @@ describe("ensureBoard", () => {
   });
 });
 
+describe("ensureBoard in a workspace without fix verification", () => {
+  const disabled = (path: string) =>
+    new ApiError(
+      403,
+      path,
+      '{"error":"Issue validation is not enabled for this project: issue validation flag disabled"}',
+    );
+
+  it("applies the other settings and warns", async () => {
+    const logs: string[] = [];
+    const api = fakeApi((call) => {
+      const body = call.body as Record<string, unknown> | undefined;
+      if (call.method === "PATCH" && body && "preview_verify_enabled" in body)
+        throw disabled(call.path);
+      return healthy;
+    });
+    await ensureBoard(api, targets, (line) => logs.push(line));
+    expect(api.calls.map((call) => call.method)).toEqual(["GET", "PATCH", "PATCH"]);
+    const sent = api.calls[2]!.body as Record<string, unknown>;
+    expect(sent).toMatchObject({ cron_enabled: true, auto_open_fix_pr: true });
+    expect(sent).not.toHaveProperty("preview_verify_enabled");
+    expect(sent).not.toHaveProperty("validation_deployment_id");
+    expect(logs.join("\n")).toContain("WARNING: fix verification is not enabled");
+  });
+
+  it("still fails on any other error", async () => {
+    const api = fakeApi((call) => {
+      if (call.method === "PATCH") throw new ApiError(403, call.path, "Forbidden");
+      return healthy;
+    });
+    await expect(ensureBoard(api, targets, () => {})).rejects.toThrow("403");
+  });
+});
+
 describe("deleteBoard", () => {
   it("treats a missing board as already deleted", async () => {
     const api = fakeApi((call) => {

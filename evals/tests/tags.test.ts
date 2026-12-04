@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { ApiError } from "../src/api.ts";
-import { tagAgentResources, taggablesFor } from "../src/tags.ts";
+import { HARBOR_DATASET_NAME, tagAgentResources, taggablesFor } from "../src/tags.ts";
 import { QUEUE_NAME } from "../src/triage.ts";
 import { fakeApi } from "./fake-api.ts";
 
@@ -29,6 +29,27 @@ describe("taggablesFor", () => {
   });
 });
 
+describe("tagAgentResources with Harbor results", () => {
+  it("tags the Harbor dataset too, once it exists", async () => {
+    const api = fakeApi(({ method, path, query }) => {
+      if (path === "/agents/chat-langchain-lite") return { tag_value_id: "tv-1", environments: [] };
+      if (path === "/platform/evaluators") return { evaluators: [] };
+      if (path === "/annotation-queues") return [];
+      if (path === "/datasets") {
+        expect(query).toEqual({ name: HARBOR_DATASET_NAME });
+        return [{ id: "harbor-1" }];
+      }
+      if (method === "POST") return {};
+      throw new Error(`unexpected ${method} ${path}`);
+    });
+    expect(await tagAgentResources(api, "ds-1")).toBe(2);
+    const tagged = api.calls
+      .filter((call) => call.method === "POST")
+      .map((call) => (call.body as { resource_id: string }).resource_id);
+    expect(new Set(tagged)).toEqual(new Set(["ds-1", "harbor-1"]));
+  });
+});
+
 describe("tagAgentResources", () => {
   it("tags the dataset before listing the agent's evaluators", async () => {
     const api = fakeApi(({ method, path }) => {
@@ -37,6 +58,7 @@ describe("tagAgentResources", () => {
       if (path === "/platform/evaluators")
         return { evaluators: [{ id: "ev-1", llm_evaluator: { prompt_id: "p-1" } }] };
       if (path === "/annotation-queues") return [{ id: "q-1", name: QUEUE_NAME }];
+      if (path === "/datasets") return [];
       if (method === "POST") return {};
       throw new Error(`unexpected ${method} ${path}`);
     });

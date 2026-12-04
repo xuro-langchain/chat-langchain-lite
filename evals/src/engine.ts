@@ -103,10 +103,37 @@ export async function ensureBoard(
     await api.post(path, createBoardBody(targets));
     log("created the Engine board on production; its first scan has started");
   }
-  await api.patch(path, boardSettings(targets));
+  const settings = boardSettings(targets);
+  try {
+    await api.patch(path, settings);
+  } catch (error) {
+    if (!isValidationDisabled(error)) throw error;
+    // The workspace lacks the fix verification flag. Everything else about the board still applies.
+    await api.patch(path, withoutFixVerification(settings));
+    log(
+      `WARNING: fix verification is not enabled for this workspace, so Engine opens fix PRs without verifying them. Engine scans production daily (up to ${ENGINE_SPEND_LIMIT_LCU} LCU a month).`,
+    );
+    return;
+  }
   log(
     `Engine scans production daily (up to ${ENGINE_SPEND_LIMIT_LCU} LCU a month) and verifies its fixes on previews of development`,
   );
+}
+
+/** The 403 a workspace without the `enable_engine_issue_validation` flag gives for verification settings. */
+export function isValidationDisabled(error: unknown): boolean {
+  return (
+    error instanceof ApiError && error.status === 403 && /issue validation/i.test(error.message)
+  );
+}
+
+export function withoutFixVerification<T extends Record<string, unknown>>(settings: T) {
+  const {
+    validation_deployment_id: _deployment,
+    preview_verify_enabled: _verify,
+    ...rest
+  } = settings;
+  return rest;
 }
 
 /** Removes the board with its issues. Returns false when there was none. */
