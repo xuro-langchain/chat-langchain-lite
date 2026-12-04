@@ -1,0 +1,8 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "paths": { "vitest": ["../../evals/node_modules/vitest"] }
+  },
+  "include": ["**/*.ts"],
+  "exclude": []
+}

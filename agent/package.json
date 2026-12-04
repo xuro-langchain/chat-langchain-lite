@@ -7,8 +7,8 @@
     "lint": "oxlint .",
     "fmt": "oxfmt .",
     "fmt:check": "oxfmt --check .",
-    "typecheck": "tsc --noEmit",
-    "test": "../node_modules/.bin/vitest run --dir tests"
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tests",
+    "test": "../evals/node_modules/.bin/vitest run --dir tests"
   },
   "dependencies": {
     "@langchain/anthropic": "1.6.5",
