@@ -28,13 +28,20 @@ export function gatewayApiKey(env: Env): string {
   return key;
 }
 
+/**
+ * A deployment in another organization reaches the model through that organization's Gateway, so its
+ * policies apply: GATEWAY_URL is that Gateway, GATEWAY_MODEL a model configuration there (custom/<name>),
+ * and GATEWAY_WORKSPACE_ID the workspace that owns the configuration.
+ */
 export function modelOptions(env: Env) {
+  const workspaceId = env.GATEWAY_WORKSPACE_ID?.trim();
   return {
-    model: "claude-haiku-5-5",
-    anthropicApiUrl: GATEWAY_ANTHROPIC_URL,
+    model: env.GATEWAY_MODEL?.trim() || "claude-haiku-5-5",
+    anthropicApiUrl: env.GATEWAY_URL?.trim() || GATEWAY_ANTHROPIC_URL,
     apiKey: gatewayApiKey(env),
     maxTokens: MAX_OUTPUT_TOKENS,
     thinking: { type: "disabled" as const },
+    ...(workspaceId ? { clientOptions: { defaultHeaders: { "X-Tenant-Id": workspaceId } } } : {}),
   };
 }
 

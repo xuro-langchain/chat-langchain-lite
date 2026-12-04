@@ -34,6 +34,21 @@ describe("modelOptions", () => {
     expect(options.anthropicApiUrl).toBe(GATEWAY_ANTHROPIC_URL);
   });
 
+  it("goes through another organization's Gateway and model configuration when the deployment names them", () => {
+    const elsewhere = modelOptions({
+      LANGSMITH_GATEWAY_API_KEY: "g",
+      GATEWAY_URL: "https://gateway.smith.langchain.com",
+      GATEWAY_MODEL: "custom/chat-langchain-lite-claude-haiku",
+      GATEWAY_WORKSPACE_ID: "ws-1",
+    });
+    expect(elsewhere).toMatchObject({
+      model: "custom/chat-langchain-lite-claude-haiku",
+      anthropicApiUrl: "https://gateway.smith.langchain.com",
+      clientOptions: { defaultHeaders: { "X-Tenant-Id": "ws-1" } },
+    });
+    expect(options).not.toHaveProperty("clientOptions");
+  });
+
   it("disables extended thinking", () => {
     expect(options.thinking).toEqual({ type: "disabled" });
   });
